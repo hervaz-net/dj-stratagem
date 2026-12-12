@@ -1,0 +1,12 @@
+@scope (.bid-workflow-root) {
+  :scope { isolation: isolate; }
+  .split>div:nth-child(2){color:var(--muted);max-width:470px;font-size:17px}
+  .text-link{margin-top:18px}
+  video{scroll-margin-top:75px;width:100%;aspect-ratio:16/9;border-radius:14px;background:#181818}
+  .trio{margin-top:30px}
+  button{text-align:left;display:flex;flex-direction:column;align-items:flex-start;color:var(--muted);border-top:2px solid var(--line);padding:20px 22px 0 0;font-size:15px}
+  button span{display:flex;align-items:center;gap:10px;font-size:17px;color:white;letter-spacing:-.018em;margin-bottom:8px}
+  button.active,button:hover{border-color:var(--orange)}
+  button.active svg,button:hover svg{color:#ff935c}
+  @media(max-width:767px){.trio{gap:16px}button{padding-top:14px;font-size:14px}button span{margin-bottom:4px}.split>div:nth-child(2){font-size:16px}video{border-radius:8px}}
+}

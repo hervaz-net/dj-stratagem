@@ -1,6 +1,7 @@
 'use client'
 import {useState,useEffect,useRef} from 'react'
-import {Building2,Plus,RefreshCw,Paperclip,Printer,HardHat,MapPin} from 'lucide-react'
+import {Building2,Plus,RefreshCw,Paperclip,Printer,MapPin} from 'lucide-react'
+import {Mark} from '../../src/Brand'
 const tabs=['Opportunities','Invitations','Bids','Orders','Billing']
 const date=(s:string)=>new Date(s).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})
 const dollars=(s:string)=>Number(s).toLocaleString('en-US',{currency:'USD',style:'currency'})
@@ -31,7 +32,7 @@ export default function Network(){
  }catch(e:any){N(e.message||'Unable to load companies.')}finally{if(stamp===version.current)H(false)}
  }
  function feedLoad(){A(null);fetch('/api/feed').then(r=>r.json()).then(A).catch(()=>A({available:false,jobs:[]}))}
- useEffect(()=>{const t=new URLSearchParams(location.search).get('tab');if(t&&tabs.includes(t))T(t);load('',true);feedLoad();fetch('/api/billing').then(r=>r.json()).then(L).catch(()=>L({status:'Billing unavailable'}))},[])
+ useEffect(()=>{const params=new URLSearchParams(location.search);const t=params.get('tab');if(params.get('new')==='company'){M('Company');history.replaceState(history.state,'','/network')}if(t&&tabs.includes(t))T(t);load('',true);feedLoad();fetch('/api/billing').then(r=>r.json()).then(L).catch(()=>L({status:'Billing unavailable'}))},[])
  function open(id=''){J(id);V('');N('');window.scrollTo(0,0)}
  function go(t:string){T(t);open();Q('');history.replaceState(null,'','?tab='+t)}
  async function pay(portal=false){B(true);try{const r=await fetch('/api/billing'+(portal?'?portal':''),{method:'POST',headers:{'x-desk':'1'}});const a:any=await r.json();if(a.url)location.assign(a.url);else N(a.status)}catch{N('Could not open Stripe.')}finally{B(false)}}
@@ -57,7 +58,7 @@ export default function Network(){
  const relevant=tab==='Orders'?related.some((o:any)=>o.vendor===j.winner):tab==='Bids'?related.length:tab==='Invitations'?j.target:!j.target&&(j.buyer===firm||(!j.winner&&Date.parse(j.due)>Date.now()))
  return relevant&&[j.title,j.trade,j.city,name(j.buyer)].join(' ').toLowerCase().includes(query.toLowerCase())
  })
- return <div className="stratagem-site"><div className="net"><header><nav><a className="brand" href="/stratagem"><HardHat/>D&amp;J Stratagem</a><div className="entry">{mine.length>0&&<select aria-label="Active company" disabled={busy} value={firm} onChange={e=>{open();H(true);load(e.target.value)}}>{mine.map((x:any)=><option key={x.id} value={x.id}>{x.name} · {x.role}</option>)}</select>}<button className="dark" onClick={()=>{N('');M('Company')}}><Plus/>Company</button></div></nav></header>
+ return <div className="stratagem-site"><div className="net"><header><nav><a className="brand" href="/"><Mark/>D&amp;J Stratagem</a><div className="entry">{mine.length>0&&<select aria-label="Active company" disabled={busy} value={firm} onChange={e=>{open();H(true);load(e.target.value)}}>{mine.map((x:any)=><option key={x.id} value={x.id}>{x.name} · {x.role}</option>)}</select>}<button className="dark" onClick={()=>{N('');M('Company')}}><Plus/>Company</button></div></nav></header>
  <section><div className="row"><small><i/>Trade network</small><button onClick={()=>{load(firm,true);feedLoad()}}><RefreshCw/>Refresh</button></div>
  <div className="tabs">{tabs.map(t=><button key={t} className={t===tab?'active':''} onClick={()=>go(t)}>{t}</button>)}</div>
  {notice&&<div role="status" className="toast" onClick={()=>N('')}>{notice}</div>}

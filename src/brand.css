@@ -1,0 +1,60 @@
+@scope (.dj-home) {
+  :scope {
+    --orange:#f45821; --rust:#bc3e0e; --ink:#1b1c1c; --muted:#5b5d60;
+    --line:#e8e8e6; --paper:#f7f7f6; --dark:#101010;
+    color:var(--ink); background:white; font:430 16px/1.5 Inter,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  *,*::before,*::after {box-sizing:border-box}
+  section[id], [id] {scroll-margin-top:57px}
+  a {color:inherit;text-decoration:none}
+  button {font:inherit;cursor:pointer;color:inherit;background:none;padding:0;border:0}
+  :is(a,button,summary):focus-visible {outline:3px solid #f87848;outline-offset:3px}
+  img,video {display:block;max-width:100%}
+  svg {vertical-align:middle;flex:none}
+  h1,h2,h3,h4,p,figure {margin:0}
+  .wordmark {display:inline-flex;align-items:center;gap:.34em;font:730 21px/1.2 Inter,sans-serif;letter-spacing:-.06em;white-space:nowrap}
+  .wordmark svg {width:1.38em;height:auto}
+  .frame {width:100%;max-width:1344px;margin:auto;padding-inline:44px}
+  .band {padding-block:80px}
+  .night {color:#f3f3f3;background:var(--dark);--muted:#b6b6b6;--line:#313131;--rust:#ff956b}
+  .lead {max-width:800px;margin:auto auto 44px;text-align:center;text-wrap:balance}
+  .split {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:44px}
+  .split>p,.lead>p {font-size:17px;line-height:1.55;max-width:550px;color:var(--muted)}
+  .lead>p {margin:14px auto auto}
+  .kicker {display:flex;align-items:center;gap:8px;font-size:13px;font-weight:550;text-transform:uppercase;letter-spacing:.055em;color:var(--rust);margin-bottom:12px}
+  .lead .kicker {justify-content:center}
+  h2 {font:460 44px/1.22 Satoshi,Arial,sans-serif;letter-spacing:-.032em;text-wrap:balance}
+  h3 {font:560 20px/1.35 Inter,Arial,sans-serif;letter-spacing:-.03em}
+  h3+p {margin-top:9px;font-size:15px;color:var(--muted);line-height:1.6}
+  .action-row {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;font-weight:500;line-height:24px;border-radius:8px;color:white;background:#171717;transition:background .18s}
+  .btn:hover {background:#373737}
+  .night .btn {background:#fff;color:#181818}
+  .night .btn:hover {background:#f5e6de}
+  .btn.orange {background:#d84710;color:white}
+  .btn.orange:hover {background:#b9380b}
+  .text-link {display:inline-flex;align-items:center;gap:8px;color:var(--rust);font-size:15px;font-weight:530}
+  .text-link svg {transition:transform .2s}
+  .text-link:hover svg {transform:translateX(4px)}
+  .duo,.trio {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .trio {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .paper {background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .pane {background:#fff;color:#242426;box-shadow:0 14px 48px #23160b10,0 3px 10px #23160b09;border:1px solid #00000014;border-radius:12px;font-size:14px;line-height:1.45;--muted:#66696a;--line:#e8e8e6}
+  .flexline {display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .tag {font-size:.91em;display:inline-flex;align-items:center;gap:.5em;border-radius:6px;padding:.33em .7em;line-height:1.4;color:#985215;background:#fff0da;font-weight:510;white-space:nowrap}
+  .tag.ok {color:#187054;background:#e3f5ed}
+  .tag.cool {color:#3c5d9a;background:#edf3ff}
+  @media(min-width:1536px){.frame{max-width:1536px}}
+  @media(max-width:1279px){.frame{padding-inline:32px}}
+  @media(max-width:960px){h2{font-size:36px}.trio,.duo{gap:16px}.split{gap:24px}}
+  @media(max-width:767px){
+    .frame{padding-inline:16px}.band{padding-block:52px}
+    .trio,.duo,.split{grid-template-columns:minmax(0,1fr)}
+    .trio{gap:24px}.lead,.split{margin:0 0 28px;text-align:left}.split{gap:14px}
+    .lead .kicker{justify-content:flex-start}.lead>p{margin-left:0}
+    .lead>p,.split>p{font-size:16px}h2{font-size:32px}h3{font-size:19px}
+    .wordmark{font-size:18px}
+  }
+  @media(prefers-reduced-motion:reduce){ *,*::before,*::after {transition:none!important;animation:none!important} }
+}

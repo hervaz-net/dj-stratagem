@@ -1,48 +1,20 @@
-@font-face{font-family:Inter;src:url('/plane/fonts/inter.ttf') format('truetype');font-display:swap;font-weight:100 900}
-@font-face{font-family:Satoshi;src:url('/plane/fonts/satoshi.ttf') format('truetype');font-display:swap;font-weight:100 900}
-
 @scope (.apps-agents-and-integrations-root) {
   :scope { isolation: isolate; }
-  *{box-sizing:border-box}
-  :scope{margin:0;background:#fff;color:oklch(0.2378 0.0029 230.83);font-family:Inter,Arial,sans-serif;font-size:16px;line-height:24px}
-  h2,h3,p{margin:0}
-  img{display:block;max-width:100%}
-  #apps{padding:80px 0 87px}
-  .container{width:100%;max-width:1344px;padding:0 44px;margin:auto}
-  h2{font-family:Satoshi,Arial,sans-serif;font-size:44px;line-height:1.3;letter-spacing:-1.32px;font-weight:430;text-align:center}
-  .panels{margin-top:44px}
-  .top-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .card,.slack-card{background:#f7f7f8;border:1px solid #eaebeb;border-radius:12px}
-  .card{padding:28px 32px}
-  .copy .intro{margin-bottom:12px}
-  h3{font-size:18px;line-height:27px;font-weight:570;display:flex;align-items:center;gap:8px}
-  .intro p{margin-top:6px}
-  p{font-size:14px;line-height:22.4px;font-weight:430;color:oklch(0.4377 0.0066 230.87)}
-  a{font-size:16px;line-height:24px;color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;outline:none;font-weight:430;transition:color .15s cubic-bezier(.4,0,.2,1)}
-  .market-logo{width:134px;height:auto}
-  .illustration{position:relative;width:100%;aspect-ratio:552/334;margin-top:36px;overflow:hidden}
-  .illustration img{width:100%;height:100%;object-fit:cover}
-  .slack-card{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px}
-  .slack-copy{padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between}
-  .slack-copy>*+*{margin-top:20px}
-  .slack-logo{width:114px;height:40px}
-  .mention{background:#e4ecfb;color:#2060df;padding:0 3px;border-radius:4px}
-  .slack-media{padding-top:28px;display:flex}
-  .slack-illustration{position:relative;width:100%;aspect-ratio:574/261;overflow:hidden;margin-top:auto}
-  .slack-illustration img{width:100%;height:100%;object-fit:cover;object-position:bottom}
-  @media(max-width:1279px){
-    .container{padding:0 32px}
-  }
-  @media(max-width:1023px){
-    .top-grid{grid-template-columns:1fr}
-    .slack-card{grid-template-columns:1fr;gap:0}
-    .slack-media{padding:20px 0 0 28px}
-  }
-  @media(max-width:767px){
-    .container{padding:0 16px}
-    h2{font-size:32px;line-height:1.3;text-align:left;letter-spacing:-.96px}
-    .desktop-break{display:none}
-    .card,.slack-copy{padding:16px 20px}
-    .slack-media{padding:16px 0 0 20px}
-  }
+  .paper{padding:32px 32px 0;display:flex;flex-direction:column}
+  h3 svg{color:var(--rust);margin-right:8px}
+  p{margin-bottom:32px;max-width:450px}
+  .pane{margin: auto auto 0;padding:24px 24px 0;max-width:445px;width:100%;min-height:240px;border-radius:12px 12px 0 0;border-bottom:0}
+  b{font-weight:590}
+  .flexline{padding-bottom:14px}
+  .file{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:18px 0;font-size:14px}
+  .file svg{color:#d84913}
+  .file:nth-child(3) svg{color:#22875f}
+  .file:nth-child(4) svg{color:#4266aa}
+  small{display:block;margin-left:auto;font-size:12px;color:#676767}
+  .thread div{padding:11px 14px;background:#f7f7f7;border-radius:10px;margin:15px 16% 12px 0;font-size:13px}
+  .thread div:last-child{background:#fff0e8;margin:0 0 18px 16%}
+  .thread small{margin-bottom:4px;font-weight:560}
+  .text-link{margin-top:28px}
+  @media(max-width:1000px){.paper{padding:24px 20px 0}.pane{padding:18px 16px 0}.thread div{margin-right:6%}.thread div:last-child{margin-left:6%}.file{font-size:13px;gap:8px}.file small{font-size:11px}}
+  @media(max-width:420px){.pane{padding:14px 12px 0;min-height:212px}.file{font-size:12px}.file small{display:none}}
 }

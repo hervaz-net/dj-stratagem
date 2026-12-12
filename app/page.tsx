@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
-import PlaneHome from "../src/App";
+import type { Metadata } from "next"
+import StratagemHome from "../src/App"
 
 export const metadata: Metadata = {
-  title: "Plane | Project management and knowledge management for teams and agents",
-  description: "Plane brings projects, docs, and AI-powered workflows into one unified workspace so teams and agents can plan, execute, and stay aligned.",
-  icons: { icon: "/plane/footer/logo-light.svg" },
-};
-
+  title: "D&J Stratagem | Construction bidding and procurement",
+  description: "Discover Southern California projects, request and compare bids, and track purchase orders through delivery with D&J Stratagem.",
+}
 export default function HomePage() {
-  return <PlaneHome />;
+  return <StratagemHome />
 }

@@ -1,30 +1,21 @@
-"use client";
+import {UserRound, LockKeyhole, UsersRound, Mail, Building2, Handshake} from 'lucide-react'
 
-const cards = [
-  { image: 'certified-browser.avif', title: 'Certified across four compliance standards', description: 'SOC 2, ISO 27001, GDPR, and CCPA compliance out of the box. Independently audited, continuously monitored.', href: 'https://security.plane.so/', link: 'Go to security.plane.so →', newTab: true },
-  { image: 'uptime-optimized.webp', title: 'Fully committed uptime SLA', description: 'Automatic backups, real-time scaling, and multi-layer failovers. Built to stay up when it matters most.', href: 'https://status.plane.so/', link: 'Go to status.plane.so →', newTab: true },
-  { image: 'identify-browser.avif', title: 'Identity and access at every layer', description: 'SSO, SAML, and LDAP across every workspace. Authenticate your way.', href: 'https://plane.so/solutions/enterprise-teams', link: 'Go to /enterprise →' },
-];
-
-export default function App() {
-  return <main>
-    <section id="enterprise" aria-labelledby="enterprise-title">
-      <div className="container">
-        <div className="intro">
-          <h2 id="enterprise-title">{'Enterprise-grade security,\ncompliance, and control'}</h2>
-          <p className="summary">Plane meets the security and compliance standards your InfoSec team requires, across cloud and self-hosted deployments.</p>
-        </div>
-        <div className="cards">
-          {cards.map(card => <article key={card.image}>
-            <div className="illustration"><div className="media"><img src={'/plane/enterprise-security-and/' + card.image} alt={card.title} /></div></div>
-            <div className="card-copy">
-              <h3>{card.title}</h3>
-              <p>{card.description}</p>
-              <div className="link-row"><a href={card.href} target={card.newTab ? '_blank' : undefined} rel={card.newTab ? 'noreferrer' : undefined}>{card.link}</a></div>
-            </div>
-          </article>)}
-        </div>
-      </div>
-    </section>
-  </main>;
+const levels=[
+  [UserRound,LockKeyhole,'Personal workspace','Your saved projects, notes, and estimates stay in your workspace. Saving a price here doesn’t send a bid.'],
+  [Building2,Mail,'Direct invitations','Choose one vendor to receive a request in their Invitations tab. Only that vendor and the contractor can see it.'],
+  [UsersRound,Handshake,'Network requests','Open the request to network vendors. The contractor can review all quotes, and each vendor sees only their own.']
+]
+export default function Visibility(){
+  return <section className="frame band" id="access">
+    <div className="split">
+      <div><div className="kicker">Access and sharing</div><h2>Who can see your work?</h2></div>
+      <p>Keep an early estimate to yourself, ask a specific vendor for pricing, or open the job to the trade network.</p>
+    </div>
+    <div className="trio">{levels.map(([Icon,Badge,title,copy])=>
+      <div key={title}>
+        <div className="paper graphic" aria-hidden="true"><div><Icon size={50} strokeWidth={1.25}/><span><Badge size={19}/></span></div></div>
+        <h3>{title}</h3><p>{copy}</p>
+      </div>)}
+    </div>
+  </section>
 }

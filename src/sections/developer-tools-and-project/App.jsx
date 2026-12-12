@@ -1,9 +1,31 @@
-"use client";
+import {ArrowUpRight, ArrowRight} from 'lucide-react'
+import {pricing,contact} from '../../Brand'
 
-const assets = '/plane/developer-tools-and-project/';
-function Arrow({external=false}) { return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{external ? <><path d="M7 7h10v10"/><path d="M7 17 17 7"/></> : <path d="m9 18 6-6-6-6"/>}</svg> }
-const resources = [
- {title:'APIs, Webhooks, and SDKs',text:'REST API with OAuth 2.0, HMAC-signed webhooks, and typed SDKs in Node.js and Python. Build custom integrations, dashboards, and automations.',url:'https://plane.so/developers',icon:'api.svg'},
- {title:'MCP Server',text:'Native MCP server, an agent framework with @mention support, and full Agent Run lifecycle tracking. Let AI manage work inside Plane, not just read it.',url:'https://developers.plane.so/dev-tools/mcp-server',icon:'ai.svg'}
-];
-export default function App(){return <main><section id="developers" aria-label="Developers"><div className="container"><header className="section-header"><div className="heading"><div className="eyebrow">LOVED BY DEVELOPERS AND PROJECTOPS ADMINS</div><h2>Every setting versioned, reviewed, and <br/>deployed from your terminal.</h2></div><div className="ctas"><a className="button primary" href="https://app.plane.so/sign-up">Get started free</a><a className="button secondary" href="https://plane.so/talk-to-sales">Talk to a human →</a></div></header><div className="features"><div className="compose"><img className="terminal" src={assets+'project-as-code.webp'} alt="project as code"/><div className="compose-copy"><div><h3>Plane Compose for Projects-as-Code</h3><p>Define projects in YAML, version in Git, deploy from your terminal. Start <br className="desktop-break"/>treating project configuration as the infrastructure it is.</p></div><a className="learn" href="https://plane.so/plane-compose">Learn More<span className="sr-only"> about Plane Compose for Projects-as-Code</span><Arrow/></a></div></div><div className="resources">{resources.map(r=><a className="resource" href={r.url} target="_blank" rel="noreferrer" key={r.title}><h4>{r.title}<Arrow external/></h4><div className="resource-description"><p>{r.text}</p></div><img className="resource-icon" src={assets+r.icon} alt=""/></a>)}</div></div></div></section></main>}
+const questions=[
+  ['What can I do in my personal workspace?', 'Create projects, track deadlines, record estimates, and export a CSV of your bid list. You can start with a sample project or enter a job of your own.'],
+  ['How do I request bids from vendors?', 'Add a contractor company in the trade network. Select Request bids, add a scope and deadline, then invite one vendor or open the job to network vendors.'],
+  ['Can I revise a quote?', 'Vendors can update their price and terms before the request closes and the contractor awards the work.'],
+  ['How do vendor invoices work?', 'The vendor can add a Stripe-hosted invoice link to an order. The contractor can open it and record a payment reference after paying. Team pricing is separate from vendor invoices.']
+]
+
+export default function Pricing(){
+  return <section className="night band" id="pricing">
+    <div className="frame">
+      <div className="lead"><div className="kicker">Pricing</div><h2>Free to start. Team pricing by request.</h2></div>
+      <div className="duo">
+        <div className="plan">
+          <h3>Personal workspace</h3><p>Build your bid list and track the value of open and won work.</p>
+          <a className="btn" href="/workspace">Open workspace <ArrowRight size={16}/></a>
+        </div>
+        <div className="plan team">
+          <h3>Team access</h3><p>Tell us about your trades, projects, and team size for a tailored quote.</p>
+          <a className="btn orange" href={pricing}>Request pricing <ArrowUpRight size={16}/></a>
+        </div>
+      </div>
+      <div id="faq" className="faq">
+        <div><h3>Common questions</h3><a className="text-link" href={contact}>Contact D&amp;J <ArrowUpRight size={16}/></a></div>
+        <div>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </div>
+    </div>
+  </section>
+}

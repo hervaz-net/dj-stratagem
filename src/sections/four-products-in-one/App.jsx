@@ -1,19 +1,56 @@
-"use client";
+import {ArrowUpRight, ListFilter, MailOpen, FileCheck2, Truck, MapPin, CircleCheck, Package, NotebookTabs, ChevronRight} from "lucide-react"
+import {examples,photos} from "../../projects"
 
-const products = [
-  {id:'projects',name:'Projects (now Work)',title:'Project management that matches how your team works',description:'Initiatives set the direction. Projects, epics, and cycles break it down. Progress connects across every layer.',route:'project-management'},
-  {id:'wiki',name:'Wiki',title:'Documentation built in for tribal knowledge',description:'Company knowledge in one place. Tied to the work that created it. Never stale, never lost.',route:'wiki'},
-  {id:'ai',name:'Plane AI',title:'AI that knows your work, not just your prompts',description:'Assign agents to work items. Summarize progress across projects. Triage, draft, and act using the full context of your workspace.',route:'ai'},
-  {id:'desk',name:'Desk',title:'Customer support that lives where your work does',description:'Turn requests into trackable work items. Route to the right team and close the loop automatically.'}
-];
-function ProductCard({product:p}) {
- const Tag=p.route?'a':'div';
- return <Tag className={`product-card ${p.id}`} {...(p.route?{href:`https://plane.so/${p.route}`}:{})}>
-   <div className="card-copy">
-    <div className="product-label"><img src={`/plane/four-products-in-one/${p.id}.svg`} alt=""/><span>{p.name}</span>{!p.route&&<span className="badge">Coming soon</span>}</div>
-    <h3>{p.title}</h3><p>{p.description}</p>
-   </div>
-   <div className="media"><picture><source media="(max-width:767px)" srcSet={`/plane/four-products-in-one/${p.id}-mobile.webp`}/><img src={`/plane/four-products-in-one/${p.id}-1.webp`} alt={`${p.name} product illustration`}/></picture></div>
- </Tag>
+function ProjectList(){
+  return <div className="pane list">
+    <div className="flexline"><strong>Projects</strong><ListFilter size={17}/></div>
+    {examples.map((item,i)=><div className="flexline item" key={item.name}>
+      <img src={photos[i]} alt="" loading="lazy"/><div>{item.name}<small>{item.city} · {item.trade}</small></div><ChevronRight size={16}/>
+    </div>)}
+  </div>
 }
-export default function App(){return <main><section id="products" aria-label="Products"><div className="container"><div className="section-heading"><span className="eyebrow">THE PLATFORM</span><h2>Four products in one workspace <br/>for your whole org</h2></div><div className="product-grid">{products.map(p=><ProductCard key={p.id} product={p}/>)}</div></div></section></main>}
+function Invite(){
+  return <div className="pane invite">
+    <div className="flexline"><span className="tag cool">Invitation to bid</span><small>Due Jan 18</small></div>
+    <strong>Pasadena Office Renovation</strong>
+    <small><MapPin size={15}/> Pasadena, CA · Electrical</small>
+    <p>Replace tenant lighting and branch circuits across two floors. Include testing and after-hours tie-ins.</p>
+  </div>
+}
+function Compare(){
+  return <div className="pane list">
+    <div className="flexline"><strong>Bid comparison</strong><small>3 quotes</small></div>
+    {[312500,319800,327250].map((price,i)=><div className="flexline offer" key={price}>
+      <span>Vendor {String.fromCharCode(65+i)}</span><div><i style={{width:(100*price/327250)+'%'}}/></div>${price.toLocaleString('en-US')}
+    </div>)}
+  </div>
+}
+function Dispatch(){
+  return <div className="pane shipment">
+    <div className="flexline"><strong>Order #0184</strong><span className="tag ok">Shipped</span></div>
+    <small>Westside Learning Center · Santa Monica</small>
+    <div className="line">
+      {[CircleCheck,Truck,Package].map((Icon,i)=><div key={i}><Icon size={24}/>{['Issued','Shipped','Received'][i]}</div>)}
+    </div>
+  </div>
+}
+const features=[
+  [NotebookTabs,'Project tracking','Organize the jobs you want to bid on.','Keep deadlines, estimates, and notes together in your private workspace.','/workspace', ProjectList],
+  [MailOpen,'Invitations','Get the scope to the right vendors.','Open a request to all network vendors or invite one company to quote.','/network?tab=Invitations', Invite],
+  [FileCheck2,'Bid comparison','See what each quote includes.','Review price and terms side by side before awarding the work.','/network?tab=Bids', Compare],
+  [Truck,'Purchase orders','Follow the order to the jobsite.','Issue a purchase order, share tracking details, and confirm receipt.','/network?tab=Orders', Dispatch]
+]
+
+export default function Platform(){
+  return <section id="platform" className="frame band">
+    <div className="lead"><div className="kicker">The platform</div><h2>One place for your projects, bids, and orders.</h2></div>
+    <div className="duo">
+      {features.map(([Icon,name,title,copy,href,Graphic])=>
+        <a className="paper" key={name} href={href}>
+          <div className="copy"><div className="kicker"><Icon size={17}/>{name}<ArrowUpRight size={18}/></div>
+            <h3>{title}</h3><p>{copy}</p></div>
+          <div className="illustration" aria-hidden="true"><Graphic/></div>
+        </a>)}
+    </div>
+  </section>
+}

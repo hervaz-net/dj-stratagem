@@ -1,52 +1,18 @@
-@font-face{font-family:Inter;src:url('/plane/fonts/inter.ttf') format('truetype');font-display:swap;font-weight:100 900}
-@font-face{font-family:Satoshi;src:url('/plane/fonts/satoshi.ttf') format('truetype');font-display:swap;font-weight:100 900}
-
 @scope (.core-project-capabilities-root) {
   :scope { isolation: isolate; }
-  *{box-sizing:border-box}
-  :scope{scroll-behavior:smooth}
-  :scope{margin:0;background:#fff;color:oklch(.2378 .0029 230.83);font-family:Inter,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:430}
-  h2,h3,p{margin:0}
-  #ai-native{padding:92px 0 80px}
-  .container{width:100%;max-width:1344px;padding:0 44px;margin:auto}
-  .eyebrow{font-size:16px;line-height:24px;font-weight:500;text-transform:uppercase;color:#006399}
-  .heading-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-bottom:12px}
-  h2{font-family:Satoshi,Arial,sans-serif;font-size:44px;line-height:1.3;font-weight:430;letter-spacing:-1.32px;white-space:pre-line}
-  .intro-description{margin-top:20px;padding-left:80px;white-space:pre-line;color:oklch(.4377 .0066 230.87)}
-  .actions{display:flex;align-items:center;gap:16px;margin-top:24px}
-  .actions a{display:inline-block;font-size:16px;line-height:24px;font-weight:500;padding:8px 16px;border-radius:8px;text-decoration:none;white-space:nowrap;transition:color .15s cubic-bezier(.4,0,.2,1),background-color .15s cubic-bezier(.4,0,.2,1),border-color .15s cubic-bezier(.4,0,.2,1);outline:none}
-  .primary{background:oklch(.1472 .0034 230.83);color:#fff}
-  .primary:hover{background:oklch(.2378 .0029 230.83)}
-  .primary:focus{background:oklch(.4377 .0066 230.87)}
-  .secondary{color:oklch(.4377 .0066 230.87);border:1px solid #d5d8da;background:white}
-  .secondary:hover{background:oklch(.9848 .0003 230.66)}
-  .features{margin-top:44px}
-  .large-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-  .feature{border-radius:12px;padding:24px;background:oklch(.9848 .0003 230.66)}
-  .views{padding-bottom:0;background:url('/plane/core-project-capabilities/background.webp') center/cover;color:oklch(.9848 .0003 230.66)}
-  .copy h3{font-size:18px;line-height:27px;font-weight:500}
-  .copy p{font-size:14px;line-height:22.4px;margin-top:6px;font-weight:430}
-  .illustration{display:block;width:100%;height:auto;margin-top:40px}
-  .small-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
-  .capability{padding:20px;border:1px solid #eaebeb;border-radius:12px;background:#f7f7f8}
-  .icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:white;border:1px solid #eaebeb;border-radius:8px}
-  .icon img{width:20px;height:20px}
-  .capability .copy{margin-top:48px}
-  .capability h3{font-size:16px;line-height:24px;font-weight:570}
-  .capability p{color:oklch(.4377 .0066 230.87)}
-  @media(max-width:1023px){
-    .container{padding:0 32px}
-    .small-grid{grid-template-columns:repeat(2,1fr)}
-  }
-  @media(max-width:767px){
-    #ai-native{padding:60px 0}
-    .container{padding:0 16px}
-    .heading-row,.large-grid,.small-grid{grid-template-columns:1fr}
-    .intro-description{padding-left:0;margin-top:12px}
-    h2{font-size:36px;white-space:normal}
-    .heading-row{padding:0}
-    .actions{flex-wrap:wrap}
-    .feature{height:auto}
-    .capability .copy{margin-top:48px}
-  }
+  .band{border-top:1px solid var(--line)}
+  .duo a{position:relative;display:flex;align-items:flex-end;min-height:340px;color:white;isolation:isolate;overflow:hidden;border-radius:12px;background:#221d19}
+  img,.duo a:before{position:absolute;width:100%;height:100%;inset:0;z-index:-2;object-fit:cover;transition:transform .55s}
+  .duo a:hover img{transform:scale(1.04)}
+  .duo a:before{content:"";z-index:-1;background:linear-gradient(#201b1214 10%,#17140ffa 100%)}
+  .copy{padding:30px;width:100%}
+  .flexline{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#fff3eb;margin-bottom:12px}
+  .copy h3{font:510 32px/1.15 Satoshi,sans-serif}
+  .copy p{color:#f2f2f1}
+  .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+  .paper{padding:24px}
+  .paper h3{font-size:17px;margin-top:24px}
+  .paper p{font-size:14px}
+  @media(max-width:960px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.copy{padding:20px}.copy h3{font-size:26px}}
+  @media(max-width:767px){.duo a{min-height:265px}.paper{padding:16px}.tools{gap:10px}.paper h3{margin-top:14px;font-size:15px}.paper p{font-size:13px}}
 }

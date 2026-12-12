@@ -1,6 +1,26 @@
-"use client";
+import {Wordmark,contact,pricing} from "../../Brand"
+import {ArrowUp,ArrowUpRight} from 'lucide-react'
 
-import data from './footer-data.json';
-const asset = name => `/plane/footer/${name}`;
-function Download({windows=false}) {return <a className="download" href={`https://go.plane.so/${windows?'windows':'macos'}`} target="_blank" rel="noopener noreferrer">{windows?<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M22 2L11.2 3.6V11.6L22 11.5V2ZM10.2 12.5L2 12.4V19.2L10.1 20.3L10.2 12.5ZM2 4.8V11.6H10.1V3.7L2 4.8ZM11.1 12.5V20.4L22 22V12.6L11.1 12.5Z" fill="white"/></svg>:<img src={asset('appstore.svg')} alt="" width="20" height="20"/>}Download for {windows?'Windows':'Mac'}</a>}
-export default function App(){return <footer id="footer-section"><div className="panel"><div className="container brand-row"><img src={asset('logo-light.svg')} alt="Plane" width="66" height="40"/><a className="compliance" aria-label="Security compliance: GDPR, HIPAA, ISO 27001, and SOC 2 certified" href="https://security.plane.so/">{['gdpr','hipaa','iso-27001','soc-2'].map(n=><img key={n} src={asset(`${n}.svg`)} alt="" width="64" height="64"/>)}</a></div><nav id="footer" className="container columns" aria-label="Footer">{data.columns.map((col,i)=><div className="column" key={i}>{col.map(group=><div className="group" key={group.title}><p>{group.title}</p><ul>{group.links.map(link=><li key={link.label}><a href={link.href} target={link.target} rel={link.target==='_blank'?'noopener noreferrer':undefined}>{link.label}</a></li>)}</ul></div>)}</div>)}</nav><div className="bottom-row"><div className="container bottom-inner"><div className="downloads"><Download/><Download windows/></div><div className="socials">{data.socials.map(s=><a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer" dangerouslySetInnerHTML={{__html:s.svg}}/>)}</div></div></div></div><div className="wordmark"><img src={asset('footer-brand-wordmark.svg')} alt="Plane"/></div></footer>}
+const groups=[
+  ['Workspace', [['My projects','/workspace'],['New project','/workspace?project=new'],['Sample projects','#projects'],['Product tour','#tour']]],
+  ['Trade network',[['Opportunities','/network'],['Invitations','/network?tab=Invitations'],['Bids','/network?tab=Bids'],['Purchase orders','/network?tab=Orders']]],
+  ['Resources',[['Getting started','#workflow'],['Public works','#discovery'],['Access and sharing','#access'],['Common questions','#faq']]],
+  ['Company',[['Pricing','#pricing'],['Request a quote',pricing],['Contact sales',contact],['Billing','/network?tab=Billing']]]
+]
+export default function Footer(){
+  return <footer className="night">
+    <div className="frame">
+      <div className="links">
+        <div className="identity"><a href="#hero"><Wordmark/></a><p>Construction bidding and procurement in Southern California.</p></div>
+        {groups.map(([heading,links])=><div key={heading}>
+          <h3>{heading}</h3>
+          {links.map(([label,href])=><a key={label} href={href}>{label}{href.startsWith('mailto:')&&<ArrowUpRight size={13}/>}</a>)}
+        </div>)}
+      </div>
+      <div className="legal"><span>© {new Date().getFullYear()} D&amp;J Stratagem</span>
+        <a href={contact}>hello@djstratageminc.com</a><a href="#hero">Back to top <ArrowUp size={15}/></a>
+      </div>
+      <div aria-hidden="true" className="skyline"/>
+    </div>
+  </footer>
+}
