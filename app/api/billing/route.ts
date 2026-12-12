@@ -4,10 +4,10 @@ export const dynamic='force-dynamic'
 async function run(req:Request){
  const u=await getChatGPTUser()
  if(!u)return new Response(null,{status:401})
- const {STRIPE_SECRET_KEY:key,STRIPE_PRICE_ID:price}=env as any
+ const {STRIPE_SECRET_KEY:key,STRIPE_PRICE_ID:price}=env
  const reply=(data:any)=>Response.json(data,{headers:{'Cache-Control':'no-store'}})
- if(!key||!price)return reply({status:'Stripe setup required'})
- const home='https://dj-stratagem.polishedbunting.chatgpt.site/network?tab=Billing'
+ if(!key||!price)return reply({status:'Subscriptions are off',ready:false})
+ const home=new URL('/network?tab=Billing',req.url).href
  async function stripe(path:string,body?:Record<string,string>,token?:string){
  const r=await fetch('https://api.stripe.com/v1/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+key,...token?{'Idempotency-Key':token}:{}},body:body?new URLSearchParams(body):undefined})
  if(!r.ok)throw Error()
