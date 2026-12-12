@@ -1,0 +1,101 @@
+@keyframes navigation-menu-entry{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes navigation-fade{from{opacity:0}to{opacity:1}}
+@font-face{font-family:inter;src:url('/plane/fonts/inter.ttf');font-display:swap;font-style:normal;font-weight:100 900}
+@font-face{font-family:satoshi;src:url('/plane/fonts/satoshi.ttf');font-display:swap;font-style:normal;font-weight:100 900}
+
+@scope (.navigation-root) {
+  :scope { isolation: isolate; position: sticky; top: 0; z-index: 50; }
+  *{box-sizing:border-box}
+  :scope{margin:0;background:white;color:#1d1f20;font-family:inter,Arial,sans-serif}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;border:0;background:none;cursor:pointer}
+  h5{margin:0}
+  img,svg{vertical-align:middle}
+  svg{flex-shrink:0}
+  #navigation{position:sticky;top:0;z-index:50;padding:12px 0;background:#fff;border-bottom:1px solid #e8e9e9;height:58px}
+  .navigation-inner{max-width:1344px;padding:0 44px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:33px}
+  .brand{width:256px;flex-shrink:0}
+  .brand a{display:block}
+  .brand img{display:block}
+  .nav-center,.nav-actions{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:430;line-height:21px}
+  .nav-trigger{padding:2px 12px;line-height:22.4px;border-radius:6px;transition:background-color 150ms}
+  .nav-trigger:hover,.nav-trigger.active{background:#f4f4f4}
+  .nav-link{padding:6px 12px;border-radius:8px;line-height:17px}
+  .nav-actions a{padding:6px 12px;border-radius:8px;line-height:21px}
+  .nav-link:hover,.nav-actions a:hover{background:#f4f4f4}
+  .nav-actions .start{font-weight:500;background:#090b0b;color:white}
+  .nav-actions .start:hover{background:#313436}
+  .menu-layer{position:absolute;left:0;top:57px;width:100%;z-index:40}
+  .menu-content{position:relative;background:white;border-top:1px solid #e8e9e9;z-index:2;animation:navigation-menu-entry 220ms cubic-bezier(.4,0,.2,1)}
+  .backdrop{height:100vh;background:#090b0b4d;animation:navigation-fade 220ms cubic-bezier(.4,0,.2,1)}
+  .menu-content [class~="mx-auto"]{max-width:1344px;margin-left:auto;margin-right:auto;width:100%;padding-left:44px;padding-right:44px}
+  .menu-content [class~="grid-cols-4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .menu-content [class~="grid-cols-2"],.menu-content [class~="lg:grid-cols-2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-content [class~="col-span-2"]{grid-column:span 2/span 2}
+  .menu-content [class~="h-full"]{height:100%}
+  .menu-content [class~="w-full"]{width:100%}
+  .menu-content [class~="space-y-1"]>*+*{margin-top:4px}
+  .menu-content [class~="mt-auto"]{margin-top:auto}
+  .menu-content [class~="mt-0.5"]{margin-top:2px}
+  .menu-content [class~="size-10"]{width:40px;height:40px}
+  .menu-content [class~="brightness-0"]{filter:brightness(0)}
+  .menu-content a.group:hover{background-color:#f4f4f4}
+  .menu-content a.group:hover [class~="group-hover:text-accent-primary"]{color:#0074a7}
+  .menu-content [class~="group-hover:scale-101"]{transition:transform 300ms}
+  .menu-content .group:hover [class~="group-hover:scale-101"]{transform:scale(1.01)}
+  .menu-content [class~="hover:scale-101"]:hover{transform:scale(1.01)}
+  .menu-content [class~="hover:underline"]:hover{text-decoration:underline}
+  .menu-content svg{color:#1d1f20;display:block}
+  .menu-content [class~="border-t"]{border-top:1px solid #e8e9e9}
+  .menu-content [class~="font-medium"]{font-weight:500;font-size:14px;line-height:21px}
+  .menu-content svg{width:16px;height:16px}
+  .menu-content svg[class~="size-3.5"]{width:14px;height:14px}
+  .menu-content svg[class~="size-5"]{width:20px;height:20px}
+  .menu-content a[class~="backdrop-blur-xl"]{font-size:14px;line-height:22.4px}
+  .menu-content a[class~="backdrop-blur-xl"] svg{display:inline-block}
+  .menu-content { max-height: calc(100dvh - 58px); overflow: auto; }
+  .mobile-account, .menu-toggle { display: none; }
+  @media (max-width: 1199px) {
+    .brand { width: auto; }
+    .navigation-inner { padding: 0 24px; }
+    .nav-center, .nav-actions { gap: 4px; }
+  }
+  @media (max-width: 1023px) {
+    .navigation-inner { padding: 0 16px; }
+    .nav-center, .nav-actions a:not(.start), .menu-layer { display: none; }
+    .nav-actions { gap: 8px; }
+    .menu-toggle { display: grid; place-content: center; gap: 5px; width: 34px; height: 34px; padding: 0; }
+    .menu-toggle::before, .menu-toggle::after {
+      content: ""; width: 18px; height: 1.5px; background: currentColor; transition: transform 150ms;
+    }
+    .menu-toggle[aria-expanded="true"]::before { transform: translateY(3.25px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"]::after { transform: translateY(-3.25px) rotate(-45deg); }
+    .nav-center.expanded {
+      display: flex; flex-direction: column; align-items: stretch; gap: 0;
+      position: absolute; inset: 57px 0 auto; background: white;
+      max-height: calc(100dvh - 58px); overflow: auto; overscroll-behavior: contain;
+      padding: 8px 16px 20px; border-block: 1px solid #e8e9e9;
+      animation: navigation-menu-entry 220ms cubic-bezier(.4,0,.2,1);
+    }
+    .mobile-account { display: contents; }
+    .nav-trigger, .nav-link, .mobile-account a {
+      display: block; width: 100%; padding: 12px; text-align: left;
+      font-size: 16px; line-height: 24px; color: inherit;
+    }
+    .nav-trigger::after {
+      content: ""; float: right; margin: 6px 4px 0 0; width: 7px; height: 7px;
+      border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+    }
+    .nav-trigger.active::after { margin-top: 10px; transform: rotate(225deg); }
+    .menu-content { max-height: none; overflow: visible; }
+    .menu-content [class~="mx-auto"] { padding-inline: 0; }
+    .menu-content [class~="py-10"] { padding-block: 20px; }
+    .menu-content [class~="grid-cols-4"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .menu-content [class~="justify-between"] { flex-wrap: wrap; }
+  }
+  @media (max-width: 639px) {
+    .menu-content [class~="grid-cols-4"], .menu-content [class~="grid-cols-2"],
+    .menu-content [class~="lg:grid-cols-2"] { grid-template-columns: minmax(0,1fr); row-gap: 14px; }
+    .menu-content [class~="col-span-2"] { grid-column: auto; }
+  }
+}

@@ -57,7 +57,7 @@ export default function Network(){
  const relevant=tab==='Orders'?related.some((o:any)=>o.vendor===j.winner):tab==='Bids'?related.length:tab==='Invitations'?j.target:!j.target&&(j.buyer===firm||(!j.winner&&Date.parse(j.due)>Date.now()))
  return relevant&&[j.title,j.trade,j.city,name(j.buyer)].join(' ').toLowerCase().includes(query.toLowerCase())
  })
- return <div className="net"><header><nav><a className="brand" href="/"><HardHat/>D&amp;J Stratagem</a><div className="entry">{mine.length>0&&<select aria-label="Active company" disabled={busy} value={firm} onChange={e=>{open();H(true);load(e.target.value)}}>{mine.map((x:any)=><option key={x.id} value={x.id}>{x.name} · {x.role}</option>)}</select>}<button className="dark" onClick={()=>{N('');M('Company')}}><Plus/>Company</button></div></nav></header>
+ return <div className="stratagem-site"><div className="net"><header><nav><a className="brand" href="/stratagem"><HardHat/>D&amp;J Stratagem</a><div className="entry">{mine.length>0&&<select aria-label="Active company" disabled={busy} value={firm} onChange={e=>{open();H(true);load(e.target.value)}}>{mine.map((x:any)=><option key={x.id} value={x.id}>{x.name} · {x.role}</option>)}</select>}<button className="dark" onClick={()=>{N('');M('Company')}}><Plus/>Company</button></div></nav></header>
  <section><div className="row"><small><i/>Trade network</small><button onClick={()=>{load(firm,true);feedLoad()}}><RefreshCw/>Refresh</button></div>
  <div className="tabs">{tabs.map(t=><button key={t} className={t===tab?'active':''} onClick={()=>go(t)}>{t}</button>)}</div>
  {notice&&<div role="status" className="toast" onClick={()=>N('')}>{notice}</div>}
@@ -82,5 +82,5 @@ export default function Network(){
  <p>{own?thread?'Private with '+name(thread):'Shared with all members':'Replies go to '+name(job.buyer)}</p>
  {events.filter((x:any)=>x.job===job.id&&(!x.vendor||x.vendor===thread)).map((x:any)=><div className="msg" key={x.id}><b>{name(x.author)} · {date(x.at)} {x.vendor?'':'· Shared'}</b>{x.kind==='file'?<a href={'/api/network?firm='+firm+'&job='+job.id+'&file='+x.id} download><Paperclip/>{x.body}</a>:<p>{x.body}</p>}</div>)}
  <div key={thread}>{form('message','Send message',field('body','Message','area'))}<hr/>{form('upload','Upload document',<label>PDF, JPG, PNG, CSV, DOCX or XLSX · 10 MB<input type="file" name="document" required accept=".pdf,.png,.jpg,.jpeg,.csv,.docx,.xlsx"/></label>)}</div></aside></div></div>}
- </section></div>
+ </section></div></div>
 }
