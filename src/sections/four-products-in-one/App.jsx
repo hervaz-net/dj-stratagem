@@ -36,7 +36,7 @@ function Dispatch(){
 }
 const features=[
   [NotebookTabs,'Project tracking','Organize the jobs you want to bid on.','Keep deadlines, estimates, and notes together in your private workspace.','/workspace', ProjectList],
-  [MailOpen,'Invitations','Get the scope to the right vendors.','Open a request to all network vendors or invite one company to quote.','/network?tab=Invitations', Invite],
+  [MailOpen,'Invitations','Get the scope to the right vendors.','Open a request to all network vendors or invite selected subcontractors to quote.','/network?tab=Invitations', Invite],
   [FileCheck2,'Bid comparison','See what each quote includes.','Review price and terms side by side before awarding the work.','/network?tab=Bids', Compare],
   [Truck,'Purchase orders','Follow the order to the jobsite.','Issue a purchase order, share tracking details, and confirm receipt.','/network?tab=Orders', Dispatch]
 ]

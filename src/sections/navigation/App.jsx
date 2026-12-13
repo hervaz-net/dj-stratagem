@@ -12,7 +12,7 @@ const menus = {
     [Truck,'Purchase orders','Track awards and deliveries','/network?tab=Orders']
   ],
   Teams: [
-    [HardHat,'Contractors','Request bids and award work','#workflow'],
+    [HardHat,'General Contractors','Manage bids, RFIs, and awards','#general-contractors'],
     [Handshake,'Vendors','Quote work and fulfill orders','#field'],
     [Building2,'Add a company','Set up your network profile','/network?new=company'],
     [Users,'Access and sharing','See who can view your work','#access']

@@ -2,7 +2,7 @@ import {UserRound, LockKeyhole, UsersRound, Mail, Building2, Handshake} from 'lu
 
 const levels=[
   [UserRound,LockKeyhole,'Personal workspace','Your saved projects, notes, and estimates stay in your workspace. Saving a price here doesn’t send a bid.'],
-  [Building2,Mail,'Direct invitations','Choose one vendor to receive a request in their Invitations tab. Only that vendor and the contractor can see it.'],
+  [Building2,Mail,'Direct invitations','Choose the subcontractors who can see a private request. Each company’s bid and RFIs stay between that company and the contractor.'],
   [UsersRound,Handshake,'Network requests','Open the request to network vendors. The contractor can review all quotes, and each vendor sees only their own.']
 ]
 export default function Visibility(){

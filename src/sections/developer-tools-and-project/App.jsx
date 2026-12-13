@@ -3,7 +3,7 @@ import {pricing,contact} from '../../Brand'
 
 const questions=[
   ['What can I do in my personal workspace?', 'Create projects, track deadlines, record estimates, and export a CSV of your bid list. You can start with a sample project or enter a job of your own.'],
-  ['How do I request bids from vendors?', 'Add a contractor company in the trade network. Select Request bids, add a scope and deadline, then invite one vendor or open the job to network vendors.'],
+  ['How do I request bids from vendors?', 'Add a contractor company in the trade network. Select Post project, add a scope and deadline, then invite subcontractors or open the job to network vendors.'],
   ['Can I revise a quote?', 'Vendors can update their price and terms before the request closes and the contractor awards the work.'],
   ['How do vendor invoices work?', 'The vendor can add a Stripe-hosted invoice link to an order. The contractor can open it and record a payment reference after paying. Team pricing is separate from vendor invoices.']
 ]

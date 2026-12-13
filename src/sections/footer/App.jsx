@@ -3,7 +3,7 @@ import {ArrowUp,ArrowUpRight} from 'lucide-react'
 
 const groups=[
   ['Workspace', [['My projects','/workspace'],['New project','/workspace?project=new'],['Sample projects','#projects'],['Product tour','#tour']]],
-  ['Trade network',[['Opportunities','/network'],['Invitations','/network?tab=Invitations'],['Bids','/network?tab=Bids'],['Purchase orders','/network?tab=Orders']]],
+  ['Trade network',[['General contractors','#general-contractors'],['Opportunities','/network'],['Invitations','/network?tab=Invitations'],['Bids','/network?tab=Bids'],['Purchase orders','/network?tab=Orders']]],
   ['Resources',[['Getting started','#workflow'],['Public works','#discovery'],['Access and sharing','#access'],['Common questions','#faq']]],
   ['Company',[['Pricing','#pricing'],['Request a quote',pricing],['Contact sales',contact],['Billing','/network?tab=Billing']]]
 ]
