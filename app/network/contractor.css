@@ -1,4 +1,6 @@
 @scope (.stratagem-site) {
+  .net .go-workspace{font-size:14px;flex-shrink:0}
+  @media(max-width:650px){.net .entry{flex-wrap:wrap;gap:10px}.net .entry select{max-width:100%;flex:1}.net .entry .go-workspace{order:3}}
   .net .gc-switch{margin-left:auto;color:#b23a0b;border:1px solid #e4bbaa;border-radius:7px;padding:9px 14px}
   .gc-switch[aria-pressed=true]{background:#ffebe1;border-color:transparent}
   .net .gc-tools,.gc-filters,.gc-links,.gc-search{display:flex;gap:10px;align-items:center;flex-wrap:wrap}

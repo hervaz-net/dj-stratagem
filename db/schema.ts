@@ -19,3 +19,11 @@ export const ratings=sqliteTable("vendor_ratings",{
   job:text("job").primaryKey(),buyer:text("buyer").notNull(),vendor:text("vendor").notNull(),
   score:integer("score").notNull(),notes:text("notes").notNull(),at:text("at").notNull()
 })
+
+export const growth = sqliteTable("growth",{
+  owner:text("owner").notNull(),
+  kind:text("kind").notNull(),
+  id:text("id").notNull(),
+  body:text("body").notNull(),
+  updated:text("updated").notNull()
+},t=>[primaryKey({columns:[t.owner,t.kind,t.id]})])

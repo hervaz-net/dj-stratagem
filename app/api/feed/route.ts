@@ -18,7 +18,7 @@ export async function GET(){
  const base=Date.UTC(year,month-1,day,+hour%12+(period.toUpperCase()==='PM'?12:0),+minute)
  const summer=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}).format(base+8*3600000).includes('PDT')
  const due=base+(summer?7:8)*3600000
- if(link.origin===new URL(source).origin&&due>Date.now())jobs.push({title:clean(a[2]),when:date[1]+' '+date[2],url:link.href})
+ if(link.origin===new URL(source).origin&&due>Date.now())jobs.push({title:clean(a[2]),due:new Date(due).toISOString(),when:date[1]+' '+date[2],url:link.href})
  }
  return Response.json({source,jobs,available:true})
  }catch{return Response.json({source,jobs:[],available:false})}

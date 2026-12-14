@@ -1,7 +1,4 @@
-import Stratagem from '../stratagem/Stratagem'
+import Workspace from '../stratagem/Stratagem'
 
-export const metadata = { title: "My workspace | D&J Stratagem" }
-
-export default function Workspace() {
-  return <div className="stratagem-site"><Stratagem initialDesk /></div>
-}
+export const metadata={title:'Contractor workspace | D&J Stratagem'}
+export default function WorkspacePage(){return <Workspace/>}

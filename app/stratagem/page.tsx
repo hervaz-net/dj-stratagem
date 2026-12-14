@@ -1,5 +1,2 @@
-import Stratagem from './Stratagem'
-
-export default function StratagemPage() {
-  return <div className="stratagem-site"><Stratagem /></div>
-}
+// Keep the original landing URL in sync with the main platform.
+export {default,metadata} from '../page'

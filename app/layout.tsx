@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
-  title: "D&J Stratagem | Construction bidding",
-  description: "Find Southern California projects and manage your bids.",
+  title: "D&J Stratagem | Construction Growth & Bid Intelligence Platform",
+  description: "Software for contractors to find work, manage bids, and grow customer relationships.",
 };
 
 export default function RootLayout({

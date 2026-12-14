@@ -6,9 +6,9 @@
   .hero-container{width:100%;max-width:1344px;padding:0 44px;margin:0 auto}
   .hero-copy{padding:60px 0 54px;display:flex;flex-direction:column;gap:34px;align-items:center;text-align:center}
   .eyebrow{font-size:16px;font-weight:430;line-height:24.4px;margin-bottom:16px}
-  .eyebrow span{text-transform:uppercase;color:#b83f12;letter-spacing:.065em;font-size:14px;line-height:22.4px}
+  .eyebrow span{text-transform:uppercase;color:#b83f12;font-weight:560;letter-spacing:.035em;font-size:14px;line-height:22.4px}
   .description{display:flex;flex-direction:column;gap:24px}
-  h1{font-family:Satoshi,Arial,sans-serif;font-size:clamp(42px,4.32vw,64px);font-weight:480;line-height:1.15;letter-spacing:-1.74px;margin:0;white-space:pre-line}
+  h1{font-family:Satoshi,Arial,sans-serif;font-size:clamp(42px,4.85vw,74px);font-weight:545;line-height:1.15;letter-spacing:-.04em;margin:0;white-space:pre-line}
   p{font-size:18px;font-weight:430;line-height:27px;color:oklch(43.77% .0066 230.87);margin:0;white-space:pre-line}
   .actions{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
   .cta{font-size:16px;line-height:24px;font-weight:500;padding:8px 16px;border-radius:8px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .15s cubic-bezier(.4,0,.2,1),background-color .15s cubic-bezier(.4,0,.2,1),border-color .15s cubic-bezier(.4,0,.2,1)}
@@ -33,17 +33,17 @@
   h1 span{color:var(--orange)}
   .eyebrow,.cta{display:inline-flex;align-items:center;gap:8px}
   .eyebrow svg{color:var(--orange)}
-  p{max-width:615px;margin:auto;text-wrap:balance}
+  p{max-width:590px;margin:auto;text-wrap:balance}
   .primary{background:#d94710;padding:9px 18px}
   .primary:hover{background:#b73a0b}
   .hero-media{position:relative;container-type:inline-size;border-radius:14px;overflow:hidden;aspect-ratio:1256/688;background:linear-gradient(125deg,#ff85432b,#fb731438),url(/brand/cranes.jpg) center 45%/cover}
-  .board{display:flex;position:absolute;inset:5.1cqw 7.3cqw;background:#fff;overflow:hidden;border-radius:1cqw;font:460 1.04cqw/1.4 Inter,sans-serif;letter-spacing:-.012em;box-shadow:0 20px 60px #1e0c0057,0 0 0 .08em #28190c22}
+  .board{display:flex;position:absolute;inset:4.5cqw 6.4cqw;background:#fff;overflow:hidden;border-radius:1cqw;font:460 1.04cqw/1.4 Inter,sans-serif;letter-spacing:-.012em;box-shadow:0 20px 60px #1e0c0057,0 0 0 .08em #28190c22}
   .board svg{width:1.3em;height:1.3em;stroke-width:1.7}
   aside{display:flex;flex-direction:column;gap:.27em;background:#fafafa;border-right:1px solid var(--line);width:21%;padding:2em 1em;color:#555758}
   .board .wordmark{font-size:1.36cqw;color:var(--ink);margin:0 0 1.85em .42em}
   aside a,.region,.titlebar a,.totals span{display:flex;align-items:center;gap:.64em}
   aside a,.region{padding:.65em .8em;border-radius:.5em}
-  aside a:first-of-type,aside a:hover{background:#ffebe1;color:#bb400e}
+  aside a.active,aside a:hover{background:#ffebe1;color:#bb400e}
   .region{margin-top:auto;font-size:.88em}
   .main-panel{flex:1;min-width:0;padding:2.2em 2em 0}
   .titlebar strong{display:flex;align-items:center;font-size:1.58em;line-height:1.4;letter-spacing:-.035em;font-weight:640;gap:.65em}
@@ -67,11 +67,12 @@
   .project img{width:3em;height:3em;border-radius:.5em;object-fit:cover}
   .project-row>svg{color:#999}
   @media(max-width:767px){
-    .hero-copy{padding:44px 0 34px}
-    h1{font-size:clamp(32px,7vw,42px);line-height:1.15;text-wrap:balance}
+    .hero-copy{padding:36px 0 32px}
+    h1{font-size:clamp(32px,9.35vw,50px);line-height:1.15;text-wrap:balance}
     h1 br{display:none}
     p{margin-left:0;font-size:16px;line-height:1.55;text-wrap:pretty}
-    .eyebrow span{font-size:12px}
+    .eyebrow span{font-size:14px;line-height:1.4;text-wrap:balance;letter-spacing:.01em;text-transform:none}
+    .eyebrow{margin-bottom:12px}
     .actions{gap:8px}.cta{font-size:14px;line-height:22px;padding-inline:12px;gap:6px}
     .hero-media{aspect-ratio:1.03}
     .board{inset:6.5cqw 4.6cqw;font-size:2.5cqw;border-radius:2cqw}

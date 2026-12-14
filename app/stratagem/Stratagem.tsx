@@ -1,59 +1,131 @@
 'use client'
-import {useState,useEffect,useRef} from 'react'
-import {Building2,Warehouse,School,MapPin,Plus,Search,X,HardHat,LayoutDashboard,Download} from 'lucide-react'
+import {useEffect,useState} from 'react'
+import {Plus,Network,ClipboardList,Truck,WalletCards,Home,ChevronDown} from 'lucide-react'
+import {Wordmark} from '../../src/Brand'
+import {products,productUrl,type ProductId} from '../../src/modules'
 import {examples} from '../../src/projects'
-import {Mark} from '../../src/Brand'
-const stages=['Saved','Estimating','Submitted','Won','Lost']
-const cash=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2})
-const date=(s:string)=>s?new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Unscheduled'
-export default function Page({initialDesk=false}:{initialDesk?:boolean}){
- const [desk,D]=useState(initialDesk),[rows,R]=useState<any[]>([]),[item,I]=useState<any>(null),[filter,F]=useState('All'),[q,Q]=useState(''),[error,E]=useState(''),[busy,B]=useState(false),[status,S]=useState('Loading…'),[del,Z]=useState(false)
- const ref=useRef<HTMLDialogElement>(null)
- async function refresh(){try{let r=await fetch('/api/desk');if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data))throw Error();R(data);S('');return data}catch{S('Your private workspace requires a signed-in account. Reload to retry.')}}
- useEffect(()=>{
-   let active=true
-   const key=new URLSearchParams(location.search).get('project')
-   refresh().then(saved=>{
-     if(!active||!initialDesk||!key) return
-     const example=examples[Number(key)-1]
-     if(key==='new') edit({})
-     else if(example) edit(saved?.find((row:any)=>row.name===example.name) || example)
-     else return
-     history.replaceState(history.state,'','/workspace')
-   })
-   return ()=>{active=false}
- },[initialDesk])
- function go(d:boolean){D(d);F('All');Q('');window.scrollTo(0,0)}
- function edit(x:any){I(x);Z(false);E('');ref.current?.showModal()}
- async function save(data:any){
- B(true);try{const r=await fetch('/api/desk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
- if(!r.ok)throw Error();await refresh();ref.current?.close();go(true)}catch{E('Could not save. Check your connection and sign-in, then retry.')}finally{B(false)}}
- const visible=rows.filter(x=>(filter==='All'||x.stage===filter)&&[x.name,x.city,x.trade,x.vendor].join(' ').toLowerCase().includes(q.toLowerCase()))
- function report(){const keys=['name','city','trade','due','vendor','stage','amount'];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[keys.join(','),...visible.map(x=>keys.map(k=>'"'+String(x[k]).replace(/^[\s=+@-]/,"'$&").replaceAll('"','""')+'"').join(','))].join('\n')],{type:'text/csv'}));a.download='stratagem-bids.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
- return <><header><nav><a className="brand" href="/"><Mark/>D&amp;J Stratagem</a>
- {!desk&&<div className="links"><a href="#projects">Dashboard</a><a href="/network">Trade</a><a href="#pricing">Pricing</a></div>}
- <div className="entry"><a href="/network" className="networklink">Trade</a><button className="dark" onClick={()=>{if(initialDesk&&desk) location.assign("/#projects"); else go(!desk)}}>{desk?<><HardHat/>Explore</>:<><LayoutDashboard/>Workspaces</>}</button></div></nav></header>
- {!desk?<><div className="hero"><div className="art"/><section><small><i/> Southern California</small>
- <h1>Find the work.<br/>Price &amp; Build it<span>.</span></h1>
- <p>Discover construction projects, organize your bids, and track every opportunity from first look to award.</p>
- <div className="actions"><a className="orange" href="#projects">Find Projects</a><button className="outline" onClick={()=>edit({})}><Plus/>New project</button></div></section></div>
- <section id="projects"><div className="callout"><div><strong>Trade network</strong><div>Find open bids, invite vendors and manage orders.</div></div><a className="dark" href="/network">View opportunities</a></div><div className="row"><h2>Featured projects</h2></div>
- <div className="cards">{examples.map((x,j)=>{let Icon=[Building2,Warehouse,School][j];let saved=rows.find(y=>y.name===x.name);return <button className="card" key={x.name} onClick={()=>edit(saved||x)}><div className="row"><Icon/><em>{x.trade}</em></div><h3>{x.name}</h3><div className="location"><MapPin/>{x.city}, CA</div><hr/><div className="row"><strong>${x.range}</strong>{saved?'In workspace':'Due '+date(x.due)}</div></button>})}</div></section>
- <section id="how">
- <h2>How it works</h2>
- <video autoPlay muted loop playsInline controls preload="auto" poster="/tutorial.jpg?v=4" aria-label="Review project details, price the job and update bid status" width="1280" height="720" src="/tutorial.mp4?v=4">
- <a href="/tutorial.mp4?v=4">Watch the tutorial</a>
- </video>
- </section>
- <section id="pricing"><h2>Pricing</h2><p>Free to start. For team access and a tailored quote, contact D&amp;J Stratagem.</p><a className="dark" href="mailto:hello@djstratageminc.com?subject=Team%20pricing">Request pricing</a></section></>:<section>
- <div className="row"><h2>My workspace</h2><button className="orange" onClick={()=>edit({})}><Plus/>New project</button></div>
- <div className="cards">{['Projects','Open bids','Won value'].map((k,j)=><div className="card" key={k}>{k}<h2>{j===0?rows.length:cash(rows.filter(x=>j===1?['Estimating','Submitted'].includes(x.stage):x.stage==='Won').reduce((s,x)=>s+Number(x.amount),0))}</h2></div>)}</div>
- <div className="actions"><a className="dark" href="/network">Trade network</a><a className="outline" href="/network?tab=Orders">Purchase orders</a><a href="/network?tab=Billing">Billing</a></div><div className="actions tools"><label><Search/><input placeholder="Search projects" value={q} onChange={e=>Q(e.target.value)}/></label><select aria-label="Filter status" value={filter} onChange={e=>F(e.target.value)}>{['All',...stages].map(s=><option key={s}>{s}</option>)}</select><button className="outline" onClick={report} disabled={!visible.length}><Download/>CSV</button></div>
- {status||(!visible.length?<p>{rows.length?'No matching projects.':'Add a project or explore featured projects to start your bid list.'}</p>:visible.map(x=><button key={x.id} className="line" onClick={()=>edit(x)}><strong>{x.name}</strong><div>{x.city} · {x.trade}</div><div>{date(x.due)}</div><em>{x.stage}</em>{x.amount?cash(+x.amount):'Unpriced'}</button>))}
- </section>}
- <dialog ref={ref} onClose={()=>I(null)}><button aria-label="Close" className="close" onClick={()=>ref.current?.close()}><X/></button>{item&&<form key={JSON.stringify(item)} onSubmit={e=>{e.preventDefault();save({...Object.fromEntries(new FormData(e.currentTarget)),id:item.id})}}>
- <h2>{item.range?'Sample project':item.id?'Edit project':'New project'}</h2>{item.range&&<p>Estimated scope · ${item.range}</p>}
- <div className="fields">{Object.entries({name:'Project name',city:'City',trade:'Trade',due:'Bid deadline',amount:'Your bid ($)',vendor:'Vendor or client'}).map(([k,v])=><label key={k}>{v}<input name={k} required={['name','city','trade'].includes(k)} defaultValue={item[k]} maxLength={120} type={k==='due'?'date':k==='amount'?'number':'text'} min={k==='amount'?0:undefined} step={k==="amount"?"0.01":undefined}/></label>)}
- <label>Status<select name="stage" defaultValue={item.stage}>{stages.map(s=><option key={s}>{s}</option>)}</select></label><label>Scope and notes<textarea maxLength={2900} rows={4} name="notes" defaultValue={item.notes}/></label></div>
- {error&&<p role="alert">{error}</p>}<div className="actions"><button className="orange" disabled={busy}>{busy?'Saving…':item.id?'Save changes':'Save to workspace'}</button>{item.id&&<button type="button" disabled={busy} onClick={()=>del?save({id:item.id,remove:true}):Z(true)}>{del?'Confirm delete':'Delete'}</button>}</div></form>}</dialog>
- </>}
+import {listings,type Data,type ListingFeed,type Project} from '../../src/growth'
+import {Finder,Tracker,Analytics,Company,Reach,Contacts,type Editor,type Context} from '../workspace/Modules'
+import {Edit} from '../workspace/Edit'
+import '../workspace/workspace.css'
+
+const initialData:Data={jobs:[],contacts:[],profile:null,campaigns:[],firms:[]}
+const pages={bidtracker:Tracker,analytics:Analytics,crm:Contacts,profile:Company,marketreach:Reach}
+const links=[
+  {label:'Trade network',compact:'Network',url:'/network',icon:Network},
+  {label:'GC projects',compact:'GC projects',url:'/network?tab=Projects',icon:ClipboardList},
+  {label:'Purchase orders',compact:'Orders',url:'/network?tab=Orders',icon:Truck},
+  {label:'Billing',compact:'Billing',url:'/network?tab=Billing',icon:WalletCards}
+]
+function current(){
+  const params=new URLSearchParams(location.search)
+  return products.find(p=>p.id===params.get('module'))?.id||'bidtracker'
+}
+async function read<T>(path:string):Promise<T>{
+  const res=await fetch(path,{cache:'no-store'})
+  if(!res.ok)throw Error(res.status===401?'Sign in to access your private workspace.':'We couldn’t load your workspace. Please retry.')
+  return res.json() as Promise<T>
+}
+export default function Workspace(){
+  const [active,setActive]=useState<ProductId>('bidtracker')
+  const [rows,setRows]=useState<Project[]>([]),[data,setData]=useState<Data>(initialData)
+  const [feed,setFeed]=useState<ListingFeed|null>(null),[dialog,setDialog]=useState<Editor|null>(null)
+  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false)
+  const [issue,setIssue]=useState(''),[error,setError]=useState(''),[notice,notify]=useState('')
+  const selected=products.find(p=>p.id===active)!
+  const jobs=listings(data.jobs,feed)
+  function edit(item:Editor){setError('');notify('');setDialog(item)}
+  function switchTo(id:ProductId){
+    notify('');setActive(id);setDialog(null)
+    window.scrollTo({top:0})
+  }
+  function visit(id:ProductId){
+    if(active!==id)history.pushState(history.state,'',productUrl(id))
+    switchTo(id)
+  }
+  useEffect(()=>{
+    let mounted=true
+    const back=()=>switchTo(current())
+    window.addEventListener('popstate',back)
+    setActive(current())
+    const key=new URLSearchParams(location.search).get('project')
+    Promise.all([read<Project[]>('/api/desk'),read<Data>('/api/growth')]).then(([projects,details])=>{
+      if(!mounted)return
+      setRows(projects);setData(details)
+      const sample=examples[Number(key)-1]
+      if(key==='new'||sample){
+        edit({kind:'project',value:sample?(projects.find((r:Project)=>r.name===sample.name)||sample):undefined})
+        history.replaceState(history.state,'','/workspace')
+      }
+    }).catch(e=>{if(mounted)setIssue(e.message)}).finally(()=>{if(mounted)setLoading(false)})
+    return ()=>{mounted=false;window.removeEventListener('popstate',back)}
+  },[])
+  useEffect(()=>{
+    document.title=selected.name+' | D&J Stratagem'
+    if(active!=='bidfinder'&&active!=='bidmatch')return
+    let mounted=true
+    read<ListingFeed>('/api/feed').then(f=>{if(mounted)setFeed(f)}).catch(()=>{if(mounted)setFeed({available:false,jobs:[]})})
+    return ()=>{mounted=false}
+  },[active,selected])
+  useEffect(()=>{
+    if(!notice)return
+    const t=setTimeout(()=>notify(''),4500)
+    return ()=>clearTimeout(t)
+  },[notice])
+  async function save(kind:Editor['kind'],values:Record<string,unknown>){
+    if(busy)return
+    const project=kind==='project'
+    setBusy(true);setError('');notify('')
+    try{
+      const res=await fetch(project?'/api/desk':'/api/growth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(project?values:{...values,kind})})
+      if(!res.ok)throw Error(((await res.json().catch(()=>null)) as {message?:string}|null)?.message||'Check your entries and try again.')
+      const saved:any=await res.json()
+      if(project){
+        const next=rows.filter(p=>p.id!==values.id)
+        setRows(values.remove?next:[{...values,id:saved.id} as Project,...next])
+      }else if(kind==='profile')setData(d=>({...d,profile:values.remove?null:saved}))
+      else{
+        const key=kind==='contact'?'contacts':'campaigns'
+        const remaining=data[key].filter(p=>p.id!==values.id)
+        setData({...data,[key]:values.remove?remaining:[saved,...remaining]})
+      }
+      setDialog(null)
+      if(project)visit('bidtracker')
+      if(kind==='campaign'&&active!=='marketreach')visit('marketreach')
+      notify(values.remove?'Deleted.':project?'Saved to BidTracker.':kind==='profile'?'Company profile saved.':kind==='campaign'?'Campaign saved.':'Contact saved.')
+    }catch(e){const msg=e instanceof Error?e.message:'Unable to save.';if(dialog)setError(msg);else notify(msg)}
+    finally{setBusy(false)}
+  }
+  const ctx:Context={rows,data,feed,jobs,edit,visit,busy,notify,log:c=>save('campaign',{...c})}
+  const Panel=active==='bidfinder'||active==='bidmatch'?null:pages[active]
+  const action=active==='crm'?{label:'Add contact',open:()=>edit({kind:'contact'})}:
+    active==='marketreach'?{label:'New campaign',open:()=>edit({kind:'campaign'})}:
+    active==='profile'?{label:data.profile?'Edit profile':'Create profile',open:()=>edit({kind:'profile',value:data.profile||undefined})}:
+    active==='analytics'?{label:'Open BidTracker',open:()=>visit('bidtracker')}:
+    active==='bidmatch'?{label:'Company Profile',open:()=>visit('profile')}:
+    {label:'New project',open:()=>edit({kind:'project'})}
+  return <div className="dj-desk">
+    <aside>
+      <a className="brand" href="/"><Wordmark/></a>
+      <label className="mobile-switch"><selected.icon/><select aria-label="Workspace module" value={active} onChange={e=>visit(e.target.value as ProductId)}>
+        {products.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
+      </select><ChevronDown/></label>
+      <nav aria-label="Workspace modules">
+        <div className="eyeline">Workspace</div>
+        {products.map(p=><a key={p.id} href={productUrl(p.id)} aria-current={p.id===active?'page':undefined}
+          onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();visit(p.id)}}}><p.icon/>{p.name}</a>)}
+      </nav>
+      <nav aria-label="Network and billing">{links.map(l=><a key={l.label} href={l.url}><l.icon/><span className="long">{l.label}</span><span className="short">{l.compact}</span></a>)}</nav>
+      <a className="home" href="/"><Home/>Platform home</a>
+    </aside>
+    <main>
+      <header><div><h1>{selected.name}</h1><p>{selected.task}</p></div>
+        {!loading&&!issue&&!(active==='crm'&&!data.contacts.length||active==='marketreach'&&!data.campaigns.length||active==='profile'&&!data.profile)&&<button className="primary" onClick={action.open}>{['bidfinder','bidtracker','crm','marketreach'].includes(active)&&<Plus/>}{action.label}</button>}
+      </header>
+      {notice&&<div className="toast" role="status">{notice}</div>}
+      {loading?<p role="status">Opening workspace…</p>:issue?<div className="sheet"><p role="alert">{issue}</p><button className="secondary" onClick={()=>location.reload()}>Retry</button></div>:
+        Panel?<Panel {...ctx}/>:<Finder ctx={ctx} key={active} match={active==='bidmatch'}/>}
+    </main>
+    {dialog&&<Edit entry={dialog} data={data} jobs={jobs} busy={busy} error={error} close={()=>setDialog(null)} save={save}/>}
+  </div>
+}

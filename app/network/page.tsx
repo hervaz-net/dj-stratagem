@@ -32,15 +32,19 @@ export default function Network(){
  const prefersGC=new URLSearchParams(location.search).get('tab')==='Projects'
  const owned=d.firms.filter((x:any)=>x.mine)
  const preferred=owned.filter((x:any)=>!prefersGC||x.role==='Contractor')
- const first=preferred.find((x:any)=>x.id===localStorage.getItem('firm'))||preferred[0]||owned[0]
- if(first)return await load(first.id)
+ const target=new URLSearchParams(location.search)
+ const first=preferred.find((x:any)=>x.id===target.get('firm'))||preferred.find((x:any)=>x.id===localStorage.getItem('firm'))||preferred[0]||owned[0]
+ if(first){
+   if(target.get('job'))J(target.get('job')!)
+   return await load(first.id)
+ }
  }
  D({jobs:[],offers:[],events:[],rfis:[],invites:[],ratings:[],...d});F(id);localStorage.setItem('firm',id)
  }catch(e:any){N(e.message||'Unable to load companies.')}finally{if(stamp===version.current)H(false)}
  }
  function feedLoad(){A(null);fetch('/api/feed').then(r=>r.json()).then(A).catch(()=>A({available:false,jobs:[]}))}
  useEffect(()=>{const params=new URLSearchParams(location.search);const t=params.get('tab');if(params.get('new')==='company'){M('Company');history.replaceState(history.state,'','/network')}if(t&&(tabs.includes(t)||t==='Projects'))T(t);load('',true);feedLoad();fetch('/api/billing').then(r=>r.json()).then(L).catch(()=>L({status:'Billing unavailable'}))},[])
- function open(id=''){J(id);V('');N('');window.scrollTo(0,0)}
+ function open(id=''){if(!id&&location.search.includes('job='))history.replaceState(history.state,'','?tab='+tab);J(id);V('');N('');window.scrollTo(0,0)}
  function go(t:string){T(t);open();Q('');history.replaceState(null,'','?tab='+t)}
  async function pay(portal=false){B(true);try{const r=await fetch('/api/billing'+(portal?'?portal':''),{method:'POST',headers:{'x-desk':'1'}});const a:any=await r.json();if(a.url)location.assign(a.url);else N(a.status)}catch{N('Could not open Stripe.')}finally{B(false)}}
  function form(op:string,title:string,content:any,vendor=thread,after?:string){
@@ -69,7 +73,7 @@ export default function Network(){
  const relevant=tab==='Orders'?related.some((o:any)=>o.vendor===j.winner):tab==='Bids'?related.length:tab==='Invitations'?(j.target||data.invites.some((i:any)=>i.job===j.id&&i.vendor===firm)):!j.target&&(j.buyer===firm||(!j.winner&&Date.parse(j.due)>Date.now()))
  return relevant&&[j.title,j.trade,j.city,name(j.buyer)].join(' ').toLowerCase().includes(query.toLowerCase())
  })
- return <div className="stratagem-site"><div className="net"><header><nav><a className="brand" href="/"><Mark/>D&amp;J Stratagem</a><div className="entry">{mine.length>0&&<select aria-label="Active company" disabled={busy} value={firm} onChange={e=>{go(mine.find((x:any)=>x.id===e.target.value)?.role==='Contractor'?'Projects':'Opportunities');H(true);load(e.target.value)}}>{mine.map((x:any)=><option key={x.id} value={x.id}>{x.name} · {x.role}</option>)}</select>}<button className="dark" onClick={()=>{N('');M('Company')}}><Plus/>Company</button></div></nav></header>
+ return <div className="stratagem-site"><div className="net"><header><nav><a className="brand" href="/"><Mark/>D&amp;J Stratagem</a><div className="entry"><a className="go-workspace" href="/workspace">Workspace</a>{mine.length>0&&<select aria-label="Active company" disabled={busy} value={firm} onChange={e=>{go(mine.find((x:any)=>x.id===e.target.value)?.role==='Contractor'?'Projects':'Opportunities');H(true);load(e.target.value)}}>{mine.map((x:any)=><option key={x.id} value={x.id}>{x.name} · {x.role}</option>)}</select>}<button className="dark" onClick={()=>{N('');M('Company')}}><Plus/>Company</button></div></nav></header>
  <section><div className="row"><small><i/>Trade network</small>{buyer&&<button className="gc-switch" aria-pressed={tab==='Projects'} onClick={()=>go('Projects')}>My projects</button>}<button onClick={()=>{load(firm,true);feedLoad()}}><RefreshCw/>Refresh</button></div>
  <div className="tabs">{tabs.map(t=><button key={t} className={t===tab?'active':''} onClick={()=>go(t)}>{t}</button>)}</div>
  {notice&&<div role="status" className="toast" onClick={()=>N('')}>{notice}</div>}

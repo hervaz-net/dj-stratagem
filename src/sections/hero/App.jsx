@@ -1,18 +1,11 @@
 "use client"
 
 import { useState } from 'react'
-import { ArrowRight, ChevronRight, MapPin, Plus, PlayCircle, LayoutDashboard, ClipboardCheck, Building2, Mail, Truck, CircleDollarSign, FolderOpen, ChartNoAxesColumn, CheckCheck } from 'lucide-react'
+import { MapPin, Plus, PlayCircle, FolderOpen, ChartNoAxesColumn, CheckCheck, ChevronRight, Search } from 'lucide-react'
+import { products, productUrl, positioning } from '../../modules'
 import { Wordmark } from '../../Brand'
 import { examples, photos } from '../../projects'
 
-const shortcuts = [
-  [LayoutDashboard,'Workspace','/workspace'],
-  [Building2,'Opportunities','/network'],
-  [Mail,'Invitations','/network?tab=Invitations'],
-  [ClipboardCheck,'Bids','/network?tab=Bids'],
-  [Truck,'Orders','/network?tab=Orders'],
-  [CircleDollarSign,'Billing','/network?tab=Billing']
-]
 const stats = [
   [FolderOpen, 'Projects', '3'],
   [ChartNoAxesColumn,'Open bids','$312,500'],
@@ -26,12 +19,12 @@ function Preview() {
     <div className="board">
       <aside>
         <Wordmark/>
-        {shortcuts.map(([Icon,title,url])=><a href={url} key={title}><Icon/>{title}</a>)}
+        {products.map(({icon:Icon,id,name})=><a href={productUrl(id)} key={id} className={id==='bidtracker'?'active':''}><Icon/>{name}</a>)}
         <div className="region"><MapPin/>Southern California</div>
       </aside>
       <div className="main-panel">
         <div className="flexline titlebar">
-          <strong>My workspace <span>Example</span></strong>
+          <strong>BidTracker <span>Example</span></strong>
           <a href="/workspace?project=new"><Plus/>New project</a>
         </div>
         <div className="totals">
@@ -60,14 +53,14 @@ export default function Hero({onWatch}) {
   return <section id="hero" className="hero-container">
     <div className="hero-copy">
       <div className="hero-text">
-        <div className="eyebrow"><MapPin size={16}/><span>Southern California</span></div>
+        <div className="eyebrow"><span>{positioning}</span></div>
         <div className="description">
-          <h1>Construction bidding and procurement<br/> in one workspace<span>.</span></h1>
-          <p>Find projects, compare vendor quotes, and track purchase orders from the first bid request to the final delivery.</p>
+          <h1>Software for contractors<br/> to find and win work<span>.</span></h1>
+          <p>Find projects that fit your trade, track bids, and follow up with the people who award the work.</p>
         </div>
       </div>
       <div className="actions">
-        <a className="cta primary" href="/network">Find projects <ArrowRight size={16}/></a>
+        <a className="cta primary" href={productUrl('bidfinder')}><Search size={16}/>Find projects</a>
         <a className="cta secondary" href="#walkthrough" onClick={onWatch}><PlayCircle size={17}/>Watch the demo</a>
       </div>
     </div>

@@ -22,7 +22,7 @@ export default function BidWorkflow({video}){
   return <section id="tour" className="night band">
     <div className="frame">
       <div className="split">
-        <div><div className="kicker">Product tour</div><h2>From scope to submitted bid in 18 seconds.</h2></div>
+        <div><div className="kicker">BidTracker tour</div><h2>From scope to submitted bid in 18 seconds.</h2></div>
         <div><p>Follow a sample electrical estimate for a two-floor office renovation in Pasadena.</p>
           <a href="/workspace?project=1" className="text-link">Try this project <ArrowRight size={16}/></a>
         </div>

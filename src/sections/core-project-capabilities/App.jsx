@@ -14,8 +14,8 @@ const tools=[
 export default function ProjectTools(){
   return <section className="frame band" id="discovery">
     <div className="split">
-      <div><div className="kicker">Public works</div><h2>Find your next opportunity.</h2></div>
-      <p>Check the official bid boards for open work. Save a project to track it in D&amp;J Stratagem, then submit through the agency’s own process.</p>
+      <div><div className="kicker">BidFinder · Public works</div><h2>Find your next opportunity.</h2></div>
+      <p>Check the official bid boards for open work. Add projects to BidTracker, then submit through the agency’s own process.</p>
     </div>
     <div className="duo">
       {boards.map(([label,title,copy,href,image])=>

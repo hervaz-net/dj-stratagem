@@ -6,7 +6,7 @@ export default function Examples(){
     <div className="frame">
       <div className="split">
         <div><div className="kicker">Sample projects</div><h2>Try pricing a local job.</h2></div>
-        <p>Pick a sample scope, enter your estimate, and choose a bid status. Save it to your workspace when you’re ready.</p>
+        <p>Pick a sample scope, enter your estimate, and choose a bid status. Save it to BidTracker when you’re ready.</p>
       </div>
       <div className="trio">
         {examples.map(({name,city,trade,range},index)=>
@@ -19,7 +19,7 @@ export default function Examples(){
             </div>
           </a>)}
       </div>
-      <a className="text-link" href="/network">Browse opportunities <ArrowRight size={16}/></a>
+      <a className="text-link" href="/workspace?module=bidfinder">Open BidFinder</a>
     </div>
   </section>
 }

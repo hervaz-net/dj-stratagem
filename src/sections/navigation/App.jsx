@@ -1,20 +1,19 @@
 "use client";
 
 import {useState, useRef, useEffect} from 'react';
-import { ClipboardList, FolderKanban, BookOpen, Building2, Truck, Mail, Users, FileText, CirclePlay, HardHat, Handshake, Compass } from 'lucide-react';
+import { BookOpen, Building2, Users, FileText, CirclePlay, HardHat, Handshake, Compass, LayoutGrid } from 'lucide-react';
+import {products,productUrl} from '../../modules'
 import { Wordmark, contact } from '../../Brand';
 
 const menus = {
   Platform: [
-    [FolderKanban,'My workspace','Track estimates and bid deadlines','/workspace'],
-    [Mail,'Invitations','Review requests from contractors','/network?tab=Invitations'],
-    [ClipboardList,'Bids','Review pricing and terms','/network?tab=Bids'],
-    [Truck,'Purchase orders','Track awards and deliveries','/network?tab=Orders']
+    [LayoutGrid,'All modules','Explore the platform','#platform'],
+    ...products.map(p=>[p.icon,p.name,p.task,productUrl(p.id)])
   ],
   Teams: [
     [HardHat,'General Contractors','Manage bids, RFIs, and awards','#general-contractors'],
     [Handshake,'Vendors','Quote work and fulfill orders','#field'],
-    [Building2,'Add a company','Set up your network profile','/network?new=company'],
+    [Building2,'Trade network','Register a company to bid or post','/network?new=company'],
     [Users,'Access and sharing','See who can view your work','#access']
   ],
   Resources: [
