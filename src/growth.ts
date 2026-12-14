@@ -1,4 +1,4 @@
-export type Profile={kind:'profile',id:string,name:string,phone:string,email:string,notes:string,trades:string,areas:string}
+export type Profile={kind:'profile',id:string,name:string,phone:string,email:string,notes:string,trades:string,areas:string,projectTypes?:string,capacity?:string}
 export type Contact={kind:'contact',id:string,name:string,phone:string,email:string,notes:string,company:string,stage:string,due:string}
 export type Campaign={kind:'campaign',id:string,name:string,subject:string,message:string,stage:string,recipients:string[],reached:string[]}
 export type Prospect={id:string,title:string,trade:string,city:string,company:string,scope:string,due:string,firm:string,private:number}
@@ -34,7 +34,10 @@ export function matchReasons(job:Listing,profile:Profile|null){
   const areas=tokens(profile.areas)
   const near=areas.some(a=>includes(job.city,a))
   if(!trade||(areas.length&&!near))return []
-  return ['Trade · '+trade,...(near?['Service area · '+job.city]:[])]
+  // Most sources have no structured project type. Highlight explicit matches
+  // without filtering out relevant jobs that lack this detail.
+  const type=tokens(profile.projectTypes||'').find(t=>includes(job.name+' '+job.notes,t))
+  return ['Trade · '+trade,...(near?['Service area · '+job.city]:[]),...(type?['Project type · '+type]:[])]
 }
 export function summary(rows:Project[]){
   const groups=stages.map(stage=>{
@@ -46,5 +49,5 @@ export function summary(rows:Project[]){
   return {groups,decided,open:estimated.total+submitted.total,won:won.total,rate:decided?Math.round(100*won.count/decided)+'%':'—'}
 }
 export function profileText(p:Profile){
-  return [p.name,p.trades,p.areas&&'Serving '+p.areas,p.notes,p.phone,p.email].filter(Boolean).join('\n')
+  return [p.name,p.trades,p.areas&&'Serving '+p.areas,p.projectTypes&&'Project types · '+p.projectTypes,p.capacity&&'Capacity · '+p.capacity,p.notes,p.phone,p.email].filter(Boolean).join('\n')
 }

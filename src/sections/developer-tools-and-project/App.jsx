@@ -1,4 +1,4 @@
-import {ArrowUpRight, ArrowRight} from 'lucide-react'
+import {FindProjects} from '../../ProjectActions'
 import {pricing,contact} from '../../Brand'
 
 const questions=[
@@ -16,15 +16,15 @@ export default function Pricing(){
       <div className="duo">
         <div className="plan">
           <h3>Personal workspace</h3><p>Find projects, manage your pipeline, and follow up with leads from one account.</p>
-          <a className="btn" href="/workspace">Open workspace <ArrowRight size={16}/></a>
+          <FindProjects/>
         </div>
         <div className="plan team">
           <h3>Team access</h3><p>Tell us about your trades, projects, and team size for a tailored quote.</p>
-          <a className="btn orange" href={pricing}>Request pricing <ArrowUpRight size={16}/></a>
+          <a className="text-link" href={pricing}>Request team pricing</a>
         </div>
       </div>
       <div id="faq" className="faq">
-        <div><h3>Common questions</h3><a className="text-link" href={contact}>Contact D&amp;J <ArrowUpRight size={16}/></a></div>
+        <div><h3>Common questions</h3><a className="text-link" href={contact}>Contact D&amp;J</a></div>
         <div>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
       </div>
     </div>

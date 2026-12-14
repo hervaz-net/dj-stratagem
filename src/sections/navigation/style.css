@@ -20,8 +20,8 @@
   .nav-link{padding:6px 12px;border-radius:8px;line-height:17px}
   .nav-actions a{padding:6px 12px;border-radius:8px;line-height:21px}
   .nav-link:hover,.nav-actions a:hover{background:#f4f4f4}
-  .nav-actions .start{font-weight:500;background:#090b0b;color:white}
-  .nav-actions .start:hover{background:#313436}
+  .find-projects.compact{font-size:14px;padding:7px 13px;line-height:21px;color:#fff;white-space:nowrap}
+  .find-projects.compact:hover{background:#ac3408}
   .menu-layer{position:absolute;left:0;top:57px;width:100%;z-index:40}
   .menu-content{position:relative;background:white;border-top:1px solid #e8e9e9;z-index:2;animation:navigation-menu-entry 220ms cubic-bezier(.4,0,.2,1)}
   .backdrop{height:100vh;background:#090b0b4d;animation:navigation-fade 220ms cubic-bezier(.4,0,.2,1)}
@@ -44,7 +44,7 @@
   }
   @media (max-width: 1023px) {
     .navigation-inner { padding: 0 16px; }
-    .nav-center, .nav-actions a:not(.start), .menu-layer { display: none; }
+    .nav-center, .nav-actions a:not(.find-projects), .menu-layer { display: none; }
     .nav-actions { gap: 8px; }
     .menu-toggle { display: grid; place-content: center; gap: 5px; width: 34px; height: 34px; padding: 0; }
     .menu-toggle::before, .menu-toggle::after {
@@ -74,14 +74,14 @@
     .menu-items a {padding:12px}
     .menu-items small {margin:2px 0}
   }
+  .mobile-account .find-projects.compact{display:none}
   @media(max-width:480px){
-    .nav-actions a.start{font-size:12px;padding:5px 8px}
     .navigation-inner{padding-inline:12px}
     .nav-actions{gap:4px}
+    .nav-actions .find-projects.compact{padding:6px 10px}
   }
-  @media(max-width:374px){
-    .nav-actions a.start{display:none}
-    .mobile-account a:first-child{color:var(--rust)}
+  @media(max-width:430px){
+    .nav-actions .find-projects.compact{display:none}
+    .mobile-account .find-projects.compact{display:flex;padding:11px 12px;margin:10px 0 6px;font-size:15px;white-space:normal}
   }
-  @media(min-width:375px){.mobile-account a:first-child{display:none}}
 }

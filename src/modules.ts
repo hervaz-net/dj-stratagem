@@ -1,8 +1,9 @@
 import {Search,FolderKanban,ScanSearch,Megaphone,Building2,ChartNoAxesColumn,ContactRound} from 'lucide-react'
 
+export const finderLabel='Find Construction Projects'
 export const positioning='Construction Growth & Bid Intelligence Platform'
 export const products=[
-  {id:'bidfinder',name:'BidFinder',icon:Search,task:'Find projects',title:'See what’s open for bid.',copy:'Search project requests and local public works by trade, location, or keyword. Save the ones worth pricing to BidTracker.'},
+  {id:'bidfinder',name:'BidFinder',icon:Search,task:'Search open construction projects',title:'See what’s open for bid.',copy:'Search project requests and local public works by trade, location, or keyword. Save the ones worth pricing to BidTracker.'},
   {id:'bidtracker',name:'BidTracker',icon:FolderKanban,task:'Manage opportunities',title:'Keep every bid on schedule.',copy:'Track deadlines, estimates, and decisions from the day you save a project to the day you win or lose it.'},
   {id:'bidmatch',name:'BidMatch',icon:ScanSearch,task:'Match projects to your company',title:'Find work that fits your crew.',copy:'Compare open projects with your trades and service areas. See what matched and decide which jobs to pursue.'},
   {id:'marketreach',name:'MarketReach',icon:Megaphone,task:'Plan marketing campaigns',title:'Introduce your company to buyers.',copy:'Build a list from CRM, prepare a message about your services, and open individual drafts in your email app.'},

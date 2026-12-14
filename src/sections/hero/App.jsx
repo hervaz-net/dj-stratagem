@@ -1,8 +1,9 @@
 "use client"
 
 import { useState } from 'react'
-import { MapPin, Plus, PlayCircle, FolderOpen, ChartNoAxesColumn, CheckCheck, ChevronRight, Search } from 'lucide-react'
+import { MapPin, Plus, FolderOpen, ChartNoAxesColumn, CheckCheck, ChevronRight } from 'lucide-react'
 import { products, productUrl, positioning } from '../../modules'
+import ProjectActions from '../../ProjectActions'
 import { Wordmark } from '../../Brand'
 import { examples, photos } from '../../projects'
 
@@ -49,7 +50,7 @@ function Preview() {
   </div>
 }
 
-export default function Hero({onWatch}) {
+export default function Hero() {
   return <section id="hero" className="hero-container">
     <div className="hero-copy">
       <div className="hero-text">
@@ -59,10 +60,7 @@ export default function Hero({onWatch}) {
           <p>Find projects that fit your trade, track bids, and follow up with the people who award the work.</p>
         </div>
       </div>
-      <div className="actions">
-        <a className="cta primary" href={productUrl('bidfinder')}><Search size={16}/>Find projects</a>
-        <a className="cta secondary" href="#walkthrough" onClick={onWatch}><PlayCircle size={17}/>Watch the demo</a>
-      </div>
+      <ProjectActions/>
     </div>
     <Preview/>
   </section>

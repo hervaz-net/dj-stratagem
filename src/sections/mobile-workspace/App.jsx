@@ -1,4 +1,4 @@
-import { ArrowRight, Truck, PackageCheck, FileCheck2, Signal, BatteryFull, Wifi } from 'lucide-react'
+import { Truck, PackageCheck, FileCheck2, Signal, BatteryFull, Wifi } from 'lucide-react'
 import {Wordmark} from '../../Brand'
 
 export default function MobileWorkspace(){
@@ -7,7 +7,7 @@ export default function MobileWorkspace(){
       <div className="content">
         <div className="kicker">In the field</div><h2>Check the order from the jobsite.</h2>
         <p>Open D&amp;J Stratagem in your phone’s browser to look up the delivery location, share a tracking number, or confirm a shipment arrived.</p>
-        <div className="action-row"><a className="btn" href="/network?tab=Orders">Open orders <ArrowRight size={16}/></a></div>
+        <div className="action-row"><a className="text-link" href="/network?tab=Orders">View purchase orders</a></div>
       </div>
       <div className="device" aria-hidden="true">
         <div className="phone">

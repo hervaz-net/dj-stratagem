@@ -1,3 +1,4 @@
+import {howLink} from '../../ProjectActions'
 import {products,productUrl,positioning} from '../../modules'
 import {Wordmark,contact,pricing} from "../../Brand"
 import {ArrowUp,ArrowUpRight} from 'lucide-react'
@@ -5,7 +6,7 @@ import {ArrowUp,ArrowUpRight} from 'lucide-react'
 const groups=[
   ['Platform',products.map(p=>[p.name,productUrl(p.id)])],
   ['Trade network',[['General contractors','#general-contractors'],['Opportunities','/network'],['Invitations','/network?tab=Invitations'],['Bids','/network?tab=Bids'],['Purchase orders','/network?tab=Orders']]],
-  ['Resources',[['Product tour','#tour'],['Sample projects','#projects'],['Getting started','#workflow'],['Public works','#discovery'],['Access and sharing','#access'],['Common questions','#faq']]],
+  ['Resources',[[howLink.label,howLink.href],['Product tour','#tour'],['Sample projects','#projects'],['Trade network tools','#workflow'],['Public works','#discovery'],['Access and sharing','#access'],['Common questions','#faq']]],
   ['Company',[['Pricing','#pricing'],['Request team pricing',pricing],['Contact sales',contact],['Billing','/network?tab=Billing']]]
 ]
 export default function Footer(){

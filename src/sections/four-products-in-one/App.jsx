@@ -1,6 +1,7 @@
 "use client"
 import {useState} from 'react'
 import {Search,MapPin,Check,Building2,Mail,CalendarDays} from 'lucide-react'
+import {FindProjects} from '../../ProjectActions'
 import {products, productUrl} from '../../modules'
 import {examples, photos} from '../../projects'
 
@@ -48,13 +49,13 @@ export default function Platform(){
     <div className="lead"><div className="kicker">The D&amp;J Stratagem platform</div>
       <h2>Seven tools for growing your contracting business.</h2></div>
     <div className="showcase">
-      <div className="choices" role="group" aria-label="Explore product modules">
+      <div className="choices" role="group" aria-label="Product modules">
         {products.map(p=><button type="button" key={p.id} aria-pressed={active.id===p.id} aria-controls="module-example" onClick={()=>select(p)}>
           <p.icon size={20}/><span>{p.name}<small>{p.task}</small></span></button>)}
       </div>
       <div className="demo" id="module-example" aria-live="polite">
         <div className="description"><h3>{active.title}</h3><p>{active.copy}</p>
-          <a href={productUrl(active.id)} className="btn">Open {active.name}</a>
+          {active.id==='bidfinder'?<FindProjects/>:<a href={productUrl(active.id)} className="text-link">Open {active.name}</a>}
         </div>
         <figure key={active.id}><figcaption>{active.name} example</figcaption>
           <div className="pane"><Example id={active.id}/></div>

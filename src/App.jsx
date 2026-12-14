@@ -6,6 +6,8 @@ import Navigation from "./sections/navigation/App.jsx"
 import "./sections/navigation/style.css"
 import Hero from "./sections/hero/App.jsx"
 import "./sections/hero/style.css"
+import HowItWorks from "./sections/how-it-works/App.jsx"
+import "./sections/how-it-works/style.css"
 import Trades from "./sections/customer-logos/App.jsx"
 import "./sections/customer-logos/style.css"
 import Platform from "./sections/four-products-in-one/App.jsx"
@@ -35,17 +37,14 @@ import "./sections/footer/style.css"
 
 export default function StratagemHome() {
   const demo = useRef(null)
-  function watchDemo() {
-    const player = demo.current
-    if (player) player.play().catch(() => player.focus())
-  }
 
   return (
     <div className="dj-home">
       <div className="navigation-root"><Navigation /></div>
       <main>
-        <div className="hero-root"><Hero onWatch={watchDemo} /></div>
+        <div className="hero-root"><Hero /></div>
         <div className="customer-logos-root"><Trades /></div>
+        <div className="how-it-works-root"><HowItWorks /></div>
         <div className="four-products-in-one-root"><Platform /></div>
         <div className="customer-stories-root"><Examples /></div>
         <div className="bid-workflow-root"><BidWorkflow video={demo} /></div>

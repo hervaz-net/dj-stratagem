@@ -4,7 +4,7 @@ import {readFileSync,readdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {growth} from '../app/api/growth/core.ts'
 import {handle} from '../app/api/network/core.ts'
-import {matchReasons,summary,listings} from '../src/growth.ts'
+import {matchReasons,summary,listings,profileText} from '../src/growth.ts'
 const sim=new Miniflare({modules:true,script:'export default {fetch(){return new Response()}}',d1Databases:['DB'],cf:false})
 try {
   const db=await sim.getD1Database('DB')
@@ -35,6 +35,11 @@ try {
   assert.equal(saved.id,'profile')
   await api('one',{...saved,areas:'Pasadena'})
   assert.equal((await api('one')).profile.areas,'Pasadena')
+  const extended=await api('one',{...saved,projectTypes:'Office, retail',capacity:'Two crews'})
+  assert.deepEqual((await api('one')).profile,extended)
+  assert.match(profileText(extended),/Project types · Office, retail\nCapacity · Two crews/)
+  await api('one',{...saved,capacity:'x'.repeat(121)},400)
+  await api('one',{...saved,projectTypes:'x'.repeat(501)},400)
   await api('one',{...saved,email:'invalid'},400)
   const contact=await api('one',{kind:'contact',name:'Example',company:'Co',phone:'',email:'contact@example.org',stage:'Lead',due:'',notes:''})
   await api('one',{...contact,due:'2027-02-03',stage:'Client'})
@@ -66,6 +71,8 @@ try {
   const matches=listings(myJobs,null).filter(j=>matchReasons(j,profile).length)
   assert.deepEqual(matches.map(m=>m.name),['Office'])
   assert.match(matches[0].href,/Invitations/)
+  assert.deepEqual(matchReasons(matches[0],extended),['Trade · electrical','Service area · Pasadena','Project type · office'])
+  assert.deepEqual(matchReasons(matches[0],{...extended,projectTypes:'Medical'}),matchReasons(matches[0],profile))
   assert.equal(matchReasons(matches[0],{...profile,trades:'Concrete'}).length,0)
   assert.equal(matchReasons(matches[0],{...profile,areas:''}).length,1)
   const rows=['Saved','Estimating','Submitted','Lost','Won'].map((stage,i)=>({stage,amount:String(i*10)}))

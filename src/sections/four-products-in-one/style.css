@@ -1,7 +1,9 @@
 @keyframes four-products-in-one-reveal{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
 @scope (.four-products-in-one-root) {
   :scope{isolation:isolate}
-  .band{padding-top:44px}
+  .band{padding-top:72px}
+  .description .text-link{font-size:16px;text-decoration:underline;text-underline-offset:4px;min-height:46px}
+  .description .text-link:hover{color:var(--ink)}
   .showcase{display:grid;grid-template-columns:minmax(305px,33%) minmax(0,1fr);gap:42px}
   .choices{display:grid;gap:4px}
   .choices button{display:flex;align-items:center;gap:15px;padding:14px 20px;text-align:left;border-radius:10px;line-height:1.4;font-weight:600;letter-spacing:-.02em}
@@ -38,6 +40,7 @@
     .choices button{padding:12px}
   }
   @media(max-width:767px){
+    .band{padding-top:48px}
     .showcase{display:block}
     .choices{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
     .choices small{display:none}
@@ -51,5 +54,7 @@
     .item{gap:8px}
     .item img{width:34px;height:34px}
   }
+  @media(max-width:520px){.description .find-projects{width:100%}}
+  @media(max-width:340px){.description .find-projects svg{display:none}}
   @media(max-width:395px){.item:has(.tag) img{display:none}}
 }

@@ -1,7 +1,7 @@
 @scope (.getting-started-root) {
   :scope { isolation: isolate; }
   .band{padding-top:92px}
-  .contractors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;align-items:stretch;margin-bottom:88px}
+  .contractors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;align-items:stretch;margin-bottom:38px}
   .cover{display:flex;align-items:end;isolation:isolate;position:relative;overflow:hidden;border-radius:14px;background:#18201d;color:#fff;min-height:456px;padding:42px}
   .cover img,.cover:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
   .cover:before{content:"";background:linear-gradient(180deg,#090d0f0d,#0b0d0e4d 27%,#0b0c0ef0);z-index:-1}
@@ -16,12 +16,8 @@
   details[open] summary:after{content:"−"}
   details p{margin:-5px 35px 18px;color:var(--muted);font-size:16px;line-height:1.55}
   @media(max-width:960px){.contractors{gap:4%}.cover{padding:26px}summary{font-size:16px}}
-  @media(max-width:767px){.contractors{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:58px}.cover{min-height:355px;padding:22px}.cover p{font-size:16px}summary{padding-block:15px;gap:10px}details p{margin-inline:30px 8px}}
-  .trio{gap:48px}
-  .trio>div{display:flex;flex-direction:column;align-items:flex-start}
-  p{margin-bottom:22px}
-  a{margin-top:auto}
-  .waypoint{width:100%;display:flex;align-items:center;gap:20px;margin:12px 0 22px;color:var(--rust)}
-  .waypoint:after{content:"";flex:auto;border-bottom:1px dashed #ccc}
-  @media(max-width:767px){.band{padding-top:52px}.trio{gap:20px}.waypoint{margin:0 0 15px}p{margin-bottom:12px}}
+  @media(max-width:767px){.contractors{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:24px}.cover{min-height:355px;padding:22px}.cover p{font-size:16px}summary{padding-block:15px;gap:10px}details p{margin-inline:30px 8px}}
+  #workflow{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 44px;border-bottom:1px solid var(--line);padding-bottom:32px}
+  #workflow a:hover{text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:767px){.band{padding-top:52px}#workflow{align-items:flex-start;flex-direction:column;gap:18px}}
 }

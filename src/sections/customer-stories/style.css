@@ -10,6 +10,7 @@
   h3{margin-top:12px}p{color:var(--muted)}
   .amount{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}
   .amount b{color:var(--ink);font-weight:580}
-  .text-link{margin-top:28px}
+  .find-more{margin-top:36px;text-align:center}
+  @media(max-width:520px){.find-projects{width:100%}}
   @media(max-width:1050px){.copy{padding:18px}.amount{flex-wrap:wrap;font-size:13px}h3{font-size:18px}}
 }

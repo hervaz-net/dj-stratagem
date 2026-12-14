@@ -3,17 +3,18 @@
 import {useState, useRef, useEffect} from 'react';
 import { BookOpen, Building2, Users, FileText, CirclePlay, HardHat, Handshake, Compass, LayoutGrid } from 'lucide-react';
 import {products,productUrl} from '../../modules'
+import { FindProjects, howLink } from '../../ProjectActions'
 import { Wordmark, contact } from '../../Brand';
 
 const menus = {
   Platform: [
-    [LayoutGrid,'All modules','Explore the platform','#platform'],
+    [LayoutGrid,'All modules','See all seven tools','#platform'],
     ...products.map(p=>[p.icon,p.name,p.task,productUrl(p.id)])
   ],
   Teams: [
     [HardHat,'General Contractors','Manage bids, RFIs, and awards','#general-contractors'],
     [Handshake,'Vendors','Quote work and fulfill orders','#field'],
-    [Building2,'Trade network','Register a company to bid or post','/network?new=company'],
+    [Building2,'Trade network','View requests, invitations, and bids','/network'],
     [Users,'Access and sharing','See who can view your work','#access']
   ],
   Resources: [
@@ -25,7 +26,7 @@ const menus = {
 };
 
 function AccountLinks() {
-  return <a href={contact}>Contact sales</a>;
+  return <a href="/workspace">My workspace</a>;
 }
 
 function MenuContent({name}) {
@@ -92,13 +93,13 @@ export default function App() {
             }}>{name}</button>
           {expanded && open === name && <div id="nav-panel" role="menu"><MenuContent name={name} /></div>}
         </div>)}
-        <a className="nav-link" onMouseEnter={() => !expanded && enter(null)} href="/network">Trade network</a>
+        <a className="nav-link" onMouseEnter={() => !expanded && enter(null)} href={howLink.href}>{howLink.label}</a>
         <a className="nav-link" onMouseEnter={() => !expanded && enter(null)} href="#pricing">Pricing</a>
-        <div className="mobile-account"><a href="/workspace">Open workspace</a><AccountLinks /></div>
+        <div className="mobile-account"><AccountLinks/><a href={contact}>Contact sales</a><FindProjects compact/></div>
       </div>
       <div className="nav-actions" onMouseEnter={() => !expanded && enter(null)}>
         <AccountLinks />
-        <a className="start" href="/workspace">Open workspace</a>
+        <FindProjects compact/>
         <button type="button" className="menu-toggle" ref={toggle}
           aria-expanded={expanded} aria-label={expanded ? 'Close menu' : 'Open menu'}
           aria-controls="primary-navigation" onClick={() => { enter(null); setExpanded(!expanded); }} />

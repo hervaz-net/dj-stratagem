@@ -58,10 +58,12 @@ export function Edit({entry,data,jobs,busy,error,close,save}:{
         <small>Saving a project does not submit a bid.</small>
       </>}
       {entry.kind==='profile'&&<>
-        <small>Separate trades and cities with commas. Leave cities blank to match work anywhere.</small>
+        <small>Separate trades, cities, and project types with commas. Leave cities blank to match work anywhere.</small>
         {field('Company name','name',true)}
         {field('Trades or keywords','trades',true,'text','Electrical, lighting, panel upgrades',500)}
         {field('Service cities','areas',false,'text','Pasadena, Glendale, Los Angeles',500)}
+        {field('Preferred project types','projectTypes',false,'text','Office renovations, schools, retail',500)}
+        {field('Crew capacity','capacity',false,'text','Two crews available for projects up to $500,000')}
         <div className="pair">{field('Business email','email',false,'email','',254)}{field('Phone','phone',false,'tel')}</div>
         {field('Capabilities','notes',false,'textarea','Describe your specialties and experience.',2500)}
       </>}

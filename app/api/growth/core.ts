@@ -7,7 +7,8 @@ const email=z.union([z.literal(''),z.string().max(254).email()])
 const key=z.string().uuid()
 const profile=z.object({
   kind:z.literal('profile'),name,trades:z.string().trim().min(1).max(500),
-  areas:z.string().trim().max(500),email,phone:short,notes
+  areas:z.string().trim().max(500),projectTypes:z.string().trim().max(500).optional(),
+  capacity:short.optional(),email,phone:short,notes
 })
 const contact=z.object({
   kind:z.literal('contact'),id:key.optional(),name,company:short,phone:short,email,notes,

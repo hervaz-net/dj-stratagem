@@ -1,4 +1,5 @@
-import {ArrowUpRight, ArrowRight, MapPin} from 'lucide-react'
+import {MapPin} from 'lucide-react'
+import {FindProjects} from '../../ProjectActions'
 import {examples,photos} from '../../projects'
 
 export default function Examples(){
@@ -13,13 +14,13 @@ export default function Examples(){
           <a className="paper" key={name} href={'/workspace?project='+(index+1)}>
             <div className="photo"><img src={photos[index]} loading="lazy" alt=""/></div>
             <div className="copy">
-              <div className="flexline"><span>{trade}</span><ArrowUpRight size={18}/></div>
+              <div className="flexline"><span>{trade}</span></div>
               <h3>{name}</h3><p><MapPin size={15}/> {city}, CA</p>
               <div className="flexline amount">Estimated scope <b>${range}</b></div>
             </div>
           </a>)}
       </div>
-      <a className="text-link" href="/workspace?module=bidfinder">Open BidFinder</a>
+      <div className="find-more"><FindProjects/></div>
     </div>
   </section>
 }

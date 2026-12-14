@@ -4,5 +4,5 @@
   span{display:flex;align-items:center;justify-content:center;gap:.42em;font:650 clamp(16px,1.42vw,22px)/1.4 Satoshi,sans-serif;letter-spacing:-.035em;color:#555658}
   svg{width:1.28em;height:1.28em}
   @media(max-width:900px){.frame{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:600px){.frame{padding-block:32px 6px;gap:16px 4px}span{font-size:14px;flex-direction:column}}
+  @media(max-width:600px){.frame{padding-block:32px;gap:16px 4px}span{font-size:14px;flex-direction:column}}
 }

@@ -1,7 +1,7 @@
 'use client'
 import {useState, type ReactNode} from 'react'
 import {Building2,Search,CalendarDays,Download,Mail,Plus,Printer,Copy,UserRound,Check,MapPin,BriefcaseBusiness,Megaphone,ChartNoAxesColumn,ContactRound,ScanSearch} from 'lucide-react'
-import {productUrl,type ProductId} from '../../src/modules'
+import {finderLabel,productUrl,type ProductId} from '../../src/modules'
 import {cash,date,localDay,matchReasons,stages,summary,profileText,type Listing,type ListingFeed,type Data,type Project,type Campaign,type Contact,type Profile} from '../../src/growth'
 
 export type Editor= {kind:'project',value?:Partial<Project>} | {kind:'contact',value?:Partial<Contact>} | {kind:'profile',value?:Partial<Profile>} | {kind:'campaign',value?:Partial<Campaign>}
@@ -27,7 +27,7 @@ export function Finder({ctx,match}:{ctx:Context,match:boolean}){
     <button className="primary" onClick={()=>edit({kind:'profile'})}>Set up Company Profile</button>
   </Empty>
   return <>
-    {match&&data.profile&&<div className="notice"><div><strong>{data.profile.trades}</strong><p>{data.profile.areas||'All cities'} · Matches use trade keywords and the listed cities.</p></div>
+    {match&&data.profile&&<div className="notice"><div><strong>{data.profile.trades}</strong><p>{data.profile.areas||'All cities'} · Matches use trade keywords and the listed cities.{data.profile.projectTypes&&' Preferred project types are highlighted when listed.'}</p></div>
       <button className="secondary" onClick={()=>edit({kind:'profile',value:data.profile!})}>Edit preferences</button></div>}
     <div className="toolbar">
       <SearchBox label="Search titles, trades, cities or buyers" value={term} update={setTerm}/>
@@ -36,7 +36,7 @@ export function Finder({ctx,match}:{ctx:Context,match:boolean}){
     <div className="caption"><strong>{selection.length} {match?'matching':'open'} {selection.length===1?'project':'projects'}</strong><span>By closing time · Local time</span></div>
     {!selection.length&&<Empty icon={Search} heading={term||source!=='All sources'?'No results for these filters':match?'No current matches':feed?'No open listings available':'Checking public works…'}>
       {term||source!=='All sources'?<button className="secondary" onClick={()=>{setTerm('');setSource('All sources')}}>Clear filters</button>:
-        match?<button className="secondary" onClick={()=>visit('bidfinder')}>Browse BidFinder</button>:<><p>Have an opportunity from another source?</p><button className="secondary" onClick={()=>edit({kind:'project'})}>Add it to BidTracker</button></>}
+        match?<button className="secondary" onClick={()=>visit('bidfinder')}>{finderLabel}</button>:<><p>Have an opportunity from another source?</p><button className="secondary" onClick={()=>edit({kind:'project'})}>Add it to BidTracker</button></>}
     </Empty>}
     {selection.map(j=>{
       const tracked=rows.find(r=>r.origin===j.key)
@@ -92,7 +92,7 @@ export function Tracker({rows,edit,visit}:Context){
     </div>:<Empty icon={BriefcaseBusiness} heading={rows.length?'No projects match this view':'Build your bid pipeline'}>
       {rows.length?<button className="secondary" onClick={()=>{setTerm('');setFilter('All')}}>Clear filters</button>:<>
         <p>Start with a listing, enter your own opportunity, or try a sample estimate.</p>
-        <div className="buttons"><button className="primary" onClick={()=>visit('bidfinder')}>Find projects</button><a className="secondary" href="/#projects">Try a sample</a></div>
+        <div className="buttons"><button className="primary" onClick={()=>visit('bidfinder')}>{finderLabel}</button><a className="secondary" href="/#projects">Try a sample</a></div>
       </>}
     </Empty>}
   </>
@@ -120,6 +120,8 @@ export function Company({data,edit,notify,visit}:Context){
   return <>
     <article className="sheet profile"><div className="eyeline"><Building2/> Contractor profile</div><h2>{p.name}</h2>
       <div className="facts"><span><BriefcaseBusiness/>{p.trades}</span>{p.areas&&<span><MapPin/>{p.areas}</span>}</div>
+      {p.projectTypes&&<div><strong>Project types</strong> · {p.projectTypes}</div>}
+      {p.capacity&&<div><strong>Capacity</strong> · {p.capacity}</div>}
       {p.notes&&<p>{p.notes}</p>}<div className="facts">{p.email&&<span><Mail/>{p.email}</span>}{p.phone&&<span>{p.phone}</span>}</div>
     </article>
     <div className="buttons"><button className="primary" onClick={()=>visit('bidmatch')}>Find matches</button>
