@@ -1,5 +1,6 @@
 import {Search,FolderKanban,ScanSearch,Megaphone,Building2,ChartNoAxesColumn,ContactRound} from 'lucide-react'
 
+export const profileBuilderUrl='/opportunity-profile'
 export const finderLabel='Find Construction Projects'
 export const positioning='Construction Growth & Bid Intelligence Platform'
 export const products=[

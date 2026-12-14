@@ -1,8 +1,10 @@
+import type {opportunitySchema} from './opportunity.mjs'
+export type Opportunity=ReturnType<typeof opportunitySchema.parse>
 export type Profile={kind:'profile',id:string,name:string,phone:string,email:string,notes:string,trades:string,areas:string,projectTypes?:string,capacity?:string}
 export type Contact={kind:'contact',id:string,name:string,phone:string,email:string,notes:string,company:string,stage:string,due:string}
 export type Campaign={kind:'campaign',id:string,name:string,subject:string,message:string,stage:string,recipients:string[],reached:string[]}
 export type Prospect={id:string,title:string,trade:string,city:string,company:string,scope:string,due:string,firm:string,private:number}
-export type Data={profile:Profile|null,contacts:Contact[],campaigns:Campaign[],firms:{id:string,name:string,role:string}[],jobs:Prospect[]}
+export type Data={opportunity?:Opportunity,profile:Profile|null,contacts:Contact[],campaigns:Campaign[],firms:{id:string,name:string,role:string}[],jobs:Prospect[]}
 export type Project={id?:string,name:string,trade:string,city:string,amount:string,stage:string,vendor:string,due:string,notes:string,origin?:string,range?:string}
 export type Listing={key:string,name:string,city:string,trade:string,due:string,deadline:string,notes:string,company:string,href:string,source:string}
 export type ListingFeed={available:boolean,jobs:{title:string,url:string,due:string,when:string}[]}
@@ -27,8 +29,10 @@ export function listings(jobs:Prospect[],feed:ListingFeed|null):Listing[]{
 const normalize=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const tokens=(s:string)=>s.split(/[,;\n]/).map(normalize).filter(Boolean)
 const includes=(s:string,q:string)=>(' '+normalize(s)+' ').includes(' '+q+' ')
-export function matchReasons(job:Listing,profile:Profile|null){
+export function matchReasons(job:Listing,profile:Profile|Opportunity|null){
   if(!profile)return []
+  // An invitation describes access, not whether the project is public or private.
+  if(profile.kind==='opportunity'&&profile.sector==='Private'&&job.source==='Public works')return []
   const fields=[job.trade,job.name,job.notes].join(' ')
   const trade=tokens(profile.trades).find(t=>includes(fields,t))
   const areas=tokens(profile.areas)
@@ -36,7 +40,7 @@ export function matchReasons(job:Listing,profile:Profile|null){
   if(!trade||(areas.length&&!near))return []
   // Most sources have no structured project type. Highlight explicit matches
   // without filtering out relevant jobs that lack this detail.
-  const type=tokens(profile.projectTypes||'').find(t=>includes(job.name+' '+job.notes,t))
+  const type=tokens(profile.kind==='profile'?profile.projectTypes||'':'').find(t=>includes(job.name+' '+job.notes,t))
   return ['Trade · '+trade,...(near?['Service area · '+job.city]:[]),...(type?['Project type · '+type]:[])]
 }
 export function summary(rows:Project[]){

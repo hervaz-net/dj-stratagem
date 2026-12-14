@@ -1,10 +1,10 @@
 import {Search} from 'lucide-react'
-import {productUrl, finderLabel} from './modules'
+import {profileBuilderUrl, finderLabel} from './modules'
 
 export const howLink = {label:'See How It Works', href:'#how-it-works'}
 
 export function FindProjects({compact=false}){
-  return <a className={compact?'find-projects compact':'find-projects'} href={productUrl('bidfinder')}>
+  return <a className={compact?'find-projects compact':'find-projects'} href={profileBuilderUrl}>
     {!compact&&<Search aria-hidden="true" size={17}/>}{finderLabel}
   </a>
 }

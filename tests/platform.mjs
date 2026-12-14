@@ -75,6 +75,30 @@ try {
   assert.deepEqual(matchReasons(matches[0],{...extended,projectTypes:'Medical'}),matchReasons(matches[0],profile))
   assert.equal(matchReasons(matches[0],{...profile,trades:'Concrete'}).length,0)
   assert.equal(matchReasons(matches[0],{...profile,areas:''}).length,1)
+  // Opportunity preferences are private and don't change the shareable company profile.
+  const opportunity={kind:'opportunity',business:'Subcontractor',trades:'Electrical, Lighting',areas:'Pasadena',
+    size:'$50K – $250K',sector:'Both',years:'0',certifications:'DBE',licenses:'C-10'}
+  await api('',opportunity,401)
+  for(const invalid of [{business:'unsupported'},{sector:'invalid'},{size:'bad'},{years:'-1'},{years:'2.5'},
+    {licenses:'x'.repeat(501)},{trades:' , , '},{areas:'   '}])await api('one',{...opportunity,...invalid},400)
+  const pref=await api('one',{...opportunity,id:'not-used',owner:'two'})
+  assert.deepEqual(pref,{...opportunity,id:'opportunity'})
+  assert.deepEqual((await api('one')).opportunity,pref)
+  assert.equal((await api('two')).opportunity,undefined)
+  assert.deepEqual((await api('one')).profile,extended)
+  assert.equal(profileText(extended).includes('C-10'),false)
+  assert.deepEqual(listings(myJobs,null).filter(j=>matchReasons(j,pref).length).map(m=>m.name),['Office'])
+  const updated=await api('one',{...pref,trades:'Lighting',sector:'Private',years:'',certifications:'',licenses:''})
+  assert.deepEqual((await api('one')).opportunity,updated)
+  assert.equal(matchReasons({...matches[0],source:'Public works'},updated).length,0)
+  assert.equal(matchReasons({...matches[0],source:'Public works'},pref).length,2)
+  // Access by invitation does not determine a project's sector.
+  assert.equal(matchReasons(matches[0],{...updated,sector:'Public'}).length,2)
+  const removePref={kind:'opportunity',id:'opportunity',remove:true}
+  await api('two',removePref,404)
+  await api('one',removePref)
+  assert.equal((await api('one')).opportunity,undefined)
+  assert.deepEqual((await api('one')).profile,extended)
   const rows=['Saved','Estimating','Submitted','Lost','Won'].map((stage,i)=>({stage,amount:String(i*10)}))
   const stats=summary(rows)
   assert.equal(stats.open,30)

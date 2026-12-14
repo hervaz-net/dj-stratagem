@@ -58,7 +58,7 @@ export function Edit({entry,data,jobs,busy,error,close,save}:{
         <small>Saving a project does not submit a bid.</small>
       </>}
       {entry.kind==='profile'&&<>
-        <small>Separate trades, cities, and project types with commas. Leave cities blank to match work anywhere.</small>
+        <small>Separate trades, cities, and project types with commas. {data.opportunity?'BidMatch uses your separate opportunity profile.':'Leave cities blank to match work anywhere.'}</small>
         {field('Company name','name',true)}
         {field('Trades or keywords','trades',true,'text','Electrical, lighting, panel upgrades',500)}
         {field('Service cities','areas',false,'text','Pasadena, Glendale, Los Angeles',500)}

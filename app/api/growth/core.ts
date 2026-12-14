@@ -1,4 +1,5 @@
 import {z} from 'zod'
+import {opportunitySchema} from '../../../src/opportunity.mjs'
 
 const name=z.string().trim().min(1).max(120)
 const short=z.string().trim().max(120)
@@ -19,8 +20,8 @@ const campaign=z.object({
   message:notes.min(1),stage:z.enum(['Draft','Active','Complete']),
   recipients:z.array(key).max(100),reached:z.array(key).max(100)
 })
-const entry=z.discriminatedUnion('kind',[profile,contact,campaign])
-const remove=z.object({remove:z.literal(true),kind:z.enum(['profile','contact','campaign']),id:z.string().min(1).max(64)})
+const entry=z.discriminatedUnion('kind',[profile,contact,campaign,opportunitySchema])
+const remove=z.object({remove:z.literal(true),kind:z.enum(['profile','contact','campaign','opportunity']),id:z.string().min(1).max(64)})
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}})
 
 export async function growth(req:Request,user:string,db:D1Database){
@@ -40,7 +41,7 @@ export async function growth(req:Request,user:string,db:D1Database){
       ) select * from accessible where pos=1 order by due`).bind(user,new Date().toISOString())
     ])
     const rows=saved.results.map(row=>JSON.parse(String(row.body)))
-    return json({firms:firms.results,jobs:listings.results,profile:rows.find(r=>r.kind==='profile')||null,
+    return json({opportunity:rows.find(r=>r.kind==='opportunity'),firms:firms.results,jobs:listings.results,profile:rows.find(r=>r.kind==='profile')||null,
       contacts:rows.filter(r=>r.kind==='contact'),campaigns:rows.filter(r=>r.kind==='campaign')})
   }
   if(req.method!=='POST'||req.headers.get('content-type')?.split(';')[0]!=='application/json')return json({message:'Use a JSON request.'},400)
@@ -61,11 +62,12 @@ export async function growth(req:Request,user:string,db:D1Database){
     record.reached=[...new Set(record.reached)]
     if(record.recipients.some(id=>!allowed.has(id))||record.reached.some(id=>!record.recipients.includes(id)))return json({message:'Review the selected contacts.'},400)
   }
-  const id=record.kind==='profile'?'profile':record.id||crypto.randomUUID()
+  const singleton=record.kind==='profile'||record.kind==='opportunity'
+  const id=singleton?record.kind:record.id||crypto.randomUUID()
   const item={...record,id}
   const updated=new Date().toISOString()
   const body=JSON.stringify(item)
-  if(record.kind!=='profile'&&record.id){
+  if(!singleton&&record.id){
     const r=await db.prepare('update growth set body=?,updated=? where owner=? and kind=? and id=?').bind(body,updated,user,record.kind,id).run()
     if(!r.meta.changes)return json({message:'Record unavailable.'},404)
   }else{

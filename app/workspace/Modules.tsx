@@ -1,7 +1,7 @@
 'use client'
 import {useState, type ReactNode} from 'react'
 import {Building2,Search,CalendarDays,Download,Mail,Plus,Printer,Copy,UserRound,Check,MapPin,BriefcaseBusiness,Megaphone,ChartNoAxesColumn,ContactRound,ScanSearch} from 'lucide-react'
-import {finderLabel,productUrl,type ProductId} from '../../src/modules'
+import {finderLabel,productUrl,profileBuilderUrl,type ProductId} from '../../src/modules'
 import {cash,date,localDay,matchReasons,stages,summary,profileText,type Listing,type ListingFeed,type Data,type Project,type Campaign,type Contact,type Profile} from '../../src/growth'
 
 export type Editor= {kind:'project',value?:Partial<Project>} | {kind:'contact',value?:Partial<Contact>} | {kind:'profile',value?:Partial<Profile>} | {kind:'campaign',value?:Partial<Campaign>}
@@ -20,15 +20,20 @@ function SearchBox({label,value,update}:{label:string,value:string,update:(q:str
 export function Finder({ctx,match}:{ctx:Context,match:boolean}){
   const {data,jobs,rows,feed,edit,visit}=ctx
   const [term,setTerm]=useState(''),[source,setSource]=useState('All sources')
-  const selection=jobs.filter(j=>(!match||matchReasons(j,data.profile).length)&&(source==='All sources'||j.source===source)
+  const preferences=data.opportunity||data.profile
+  const selection=jobs.filter(j=>(!match||matchReasons(j,preferences).length)&&(source==='All sources'||j.source===source)
     &&[j.name,j.city,j.trade,j.notes,j.company].join(' ').toLowerCase().includes(term.trim().toLowerCase()))
-  if(match&&!data.profile)return <Empty icon={ScanSearch} heading="What work fits your company?">
+  if(match&&!preferences)return <Empty icon={ScanSearch} heading="What work fits your company?">
     <p>Add your trades and the cities you serve. BidMatch will check them against open listings.</p>
-    <button className="primary" onClick={()=>edit({kind:'profile'})}>Set up Company Profile</button>
+    <a className="primary" href={profileBuilderUrl}>Build opportunity profile</a>
   </Empty>
   return <>
-    {match&&data.profile&&<div className="notice"><div><strong>{data.profile.trades}</strong><p>{data.profile.areas||'All cities'} · Matches use trade keywords and the listed cities.{data.profile.projectTypes&&' Preferred project types are highlighted when listed.'}</p></div>
-      <button className="secondary" onClick={()=>edit({kind:'profile',value:data.profile!})}>Edit preferences</button></div>}
+    {match&&preferences&&<div className="notice"><div><strong>{preferences.trades}</strong>
+      <p>{preferences.areas||'All cities'} · Matches use trade keywords and listed cities.</p>
+      {preferences.kind==='opportunity'?<p>{preferences.sector==='Both'?'Public and private':preferences.sector} · {preferences.size}. Check each listing for sector, value and qualifications.</p>:
+        preferences.projectTypes&&<p>Preferred project types are highlighted when listed.</p>}</div>
+      {preferences.kind==='opportunity'?<a className="secondary" href={profileBuilderUrl}>Edit opportunity profile</a>:
+        <button className="secondary" onClick={()=>edit({kind:'profile',value:preferences})}>Edit preferences</button>}</div>}
     <div className="toolbar">
       <SearchBox label="Search titles, trades, cities or buyers" value={term} update={setTerm}/>
       <select aria-label="Project source" value={source} onChange={e=>setSource(e.target.value)}>{['All sources','Trade network','Invitation','Public works'].map(s=><option key={s}>{s}</option>)}</select>
@@ -43,7 +48,7 @@ export function Finder({ctx,match}:{ctx:Context,match:boolean}){
       return <article key={j.key} className="listing">
         <div className="eyeline">{j.source} · {j.company}</div>
         <h3>{j.name}</h3><div className="facts"><span><MapPin/>{j.city}</span>{j.trade&&<span><BriefcaseBusiness/>{j.trade}</span>}<span><CalendarDays/>{new Date(j.deadline).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})}</span></div>
-        {match&&<div className="facts">{matchReasons(j,data.profile).map(r=><span className="pill" key={r}><Check/>{r}</span>)}</div>}
+        {match&&<div className="facts">{matchReasons(j,preferences).map(r=><span className="pill" key={r}><Check/>{r}</span>)}</div>}
         <p>{j.notes}</p>
         <div className="buttons">
           <button className="primary" onClick={()=>edit({kind:'project',value:tracked||{name:j.name,city:j.city,trade:j.trade,due:j.due,origin:j.key,notes:j.notes,vendor:j.company}})}>{tracked?'Edit in BidTracker':'Track project'}</button>
@@ -115,8 +120,8 @@ export function Analytics({rows,visit}:Context){
 
 export function Company({data,edit,notify,visit}:Context){
   const p=data.profile
-  if(!p)return <Empty icon={Building2} heading="Create your digital contractor profile"><p>List the trades you cover and the cities you serve. BidMatch uses these details to find relevant work.</p>
-    <button className="primary" onClick={()=>edit({kind:'profile'})}>Create profile</button></Empty>
+  if(!p)return <Empty icon={Building2} heading="Create your digital contractor profile"><p>List the trades you cover and the cities you serve. Include your contact details to share with buyers.</p>
+    <button className="primary" onClick={()=>edit({kind:'profile',value:data.opportunity?{trades:data.opportunity.trades,areas:data.opportunity.areas}:undefined})}>Create profile</button></Empty>
   return <>
     <article className="sheet profile"><div className="eyeline"><Building2/> Contractor profile</div><h2>{p.name}</h2>
       <div className="facts"><span><BriefcaseBusiness/>{p.trades}</span>{p.areas&&<span><MapPin/>{p.areas}</span>}</div>
