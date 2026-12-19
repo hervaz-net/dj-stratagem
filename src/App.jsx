@@ -30,6 +30,8 @@ import Visibility from "./sections/enterprise-security-and/App.jsx"
 import "./sections/enterprise-security-and/style.css"
 import Pricing from "./sections/developer-tools-and-project/App.jsx"
 import "./sections/developer-tools-and-project/style.css"
+import AutomateYourOutreach from "./sections/automate-your-outreach/App.jsx"
+import "./sections/automate-your-outreach/style.css"
 import ClosingCallToAction from "./sections/closing-call-to-action/App.jsx"
 import "./sections/closing-call-to-action/style.css"
 import Footer from "./sections/footer/App.jsx"
@@ -55,6 +57,7 @@ export default function StratagemHome() {
         <div className="apps-agents-and-integrations-root"><JobFiles /></div>
         <div className="enterprise-security-and-root"><Visibility /></div>
         <div className="developer-tools-and-project-root"><Pricing /></div>
+        <div className="automate-your-outreach-root"><AutomateYourOutreach /></div>
         <div className="closing-call-to-action-root"><ClosingCallToAction /></div>
       </main>
       <div className="footer-root"><Footer /></div>
