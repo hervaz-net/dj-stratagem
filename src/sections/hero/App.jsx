@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from 'react'
-import { MapPin, Plus, FolderOpen, ChartNoAxesColumn, CheckCheck, ChevronRight } from 'lucide-react'
+import { MapPin, Plus, FolderOpen, ChartNoAxesColumn, CheckCheck, ChevronRight, Search, ShieldCheck } from 'lucide-react'
 import { products, productUrl, positioning } from '../../modules'
 import ProjectActions from '../../ProjectActions'
 import { Wordmark } from '../../Brand'
@@ -54,12 +54,24 @@ export default function Hero() {
   return <section id="hero" className="hero-container">
     <div className="hero-copy">
       <div className="hero-text">
-        <div className="eyebrow"><span>{positioning}</span></div>
+        <div className="eyebrow"><ShieldCheck aria-hidden="true"/><span>{positioning}</span></div>
         <div className="description">
-          <h1>Software for contractors<br/> to find and win work<span>.</span></h1>
-          <p>Find projects that fit your trade, track bids, and follow up with the people who award the work.</p>
+          <h1>Start with the right<br/> construction opportunity<span>.</span></h1>
+          <p>Discover projects that fit your trade and service area, then take them from first look to awarded work in one workspace.</p>
         </div>
       </div>
+      <form className="opportunity-search" action="/opportunity-profile" method="get">
+        <label htmlFor="hero-search">What work are you looking for?</label>
+        <div className="search-field">
+          <Search aria-hidden="true"/>
+          <input id="hero-search" name="q" type="search" placeholder="Trade, project type, service, or keyword" />
+          <button type="submit">Find opportunities</button>
+        </div>
+        <div className="search-notes">
+          <span><MapPin aria-hidden="true"/> Match by trade and coverage area</span>
+          <span>Popular: <a href="/opportunity-profile?trade=concrete">Concrete</a>, <a href="/opportunity-profile?trade=electrical">Electrical</a>, <a href="/opportunity-profile?trade=mechanical">Mechanical</a></span>
+        </div>
+      </form>
       <ProjectActions/>
     </div>
     <Preview/>
