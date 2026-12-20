@@ -4,7 +4,7 @@
   :scope{background:#fff}
   :scope{margin:0;color:oklch(23.78% .0029 230.83);font-family:Inter,Arial,sans-serif}
   .hero-container{width:100%;max-width:1344px;padding:0 44px;margin:0 auto}
-  .hero-copy{padding:60px 0 54px;display:flex;flex-direction:column;gap:34px;align-items:center;text-align:center}
+  .hero-copy{padding:60px 0 54px;display:flex;flex-direction:column;gap:28px;align-items:center;text-align:center}
   .eyebrow{font-size:16px;font-weight:430;line-height:24.4px;margin-bottom:16px}
   .eyebrow span{text-transform:uppercase;color:#b83f12;font-weight:560;letter-spacing:.035em;font-size:14px;line-height:22.4px}
   .description{display:flex;flex-direction:column;gap:24px}
@@ -29,6 +29,19 @@
   .eyebrow{display:inline-flex;align-items:center;gap:8px}
   .eyebrow svg{color:var(--orange)}
   p{max-width:590px;margin:auto;text-wrap:balance}
+  .opportunity-search{width:min(760px,100%);padding:18px;border:1px solid #d8dcdd;border-radius:12px;background:#fff;box-shadow:0 18px 44px #14202b12;text-align:left}
+  .opportunity-search>label{display:block;margin:0 0 9px;color:#262a2b;font-size:14px;font-weight:650}
+  .search-field{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 6px 6px 16px;border:1px solid #aeb7ba;border-radius:8px;background:#fff;transition:border-color .15s,box-shadow .15s}
+  .search-field:focus-within{border-color:#b83f12;box-shadow:0 0 0 3px #f4582124}
+  .search-field>svg{color:#6c7475;width:21px;height:21px}
+  .search-field input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#1b1c1c;font:430 16px/1.4 Inter,Arial,sans-serif}
+  .search-field input::placeholder{color:#707779}
+  .search-field button{border:0;border-radius:6px;background:#1b2527;color:#fff;padding:11px 16px;font:600 15px/1.4 Inter,Arial,sans-serif;white-space:nowrap}
+  .search-field button:hover{background:#b83f12}
+  .search-notes{display:flex;justify-content:space-between;gap:12px;margin-top:11px;color:#5c6567;font-size:13px;line-height:1.4}
+  .search-notes span{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .search-notes svg{width:15px;height:15px;color:#b83f12}
+  .search-notes a{color:#91401d;text-decoration:underline;text-underline-offset:2px}
   .hero-media{position:relative;container-type:inline-size;border-radius:14px;overflow:hidden;aspect-ratio:1256/688;background:linear-gradient(125deg,#ff85432b,#fb731438),url(/brand/cranes.jpg) center 45%/cover}
   .board{display:flex;position:absolute;inset:4.5cqw 6.4cqw;background:#fff;overflow:hidden;border-radius:1cqw;font:460 1.04cqw/1.4 Inter,sans-serif;letter-spacing:-.012em;box-shadow:0 20px 60px #1e0c0057,0 0 0 .08em #28190c22}
   .board svg{width:1.3em;height:1.3em;stroke-width:1.7}
@@ -66,6 +79,11 @@
     p{margin-left:0;font-size:16px;line-height:1.55;text-wrap:pretty}
     .eyebrow span{font-size:14px;line-height:1.4;text-wrap:balance;letter-spacing:.01em;text-transform:none}
     .eyebrow{margin-bottom:12px}
+    .opportunity-search{padding:13px;border-radius:10px}
+    .search-field{min-height:50px;padding-left:12px;gap:7px}
+    .search-field input{font-size:15px}
+    .search-field button{padding:10px 11px;font-size:14px}
+    .search-notes{display:grid;gap:6px;margin-top:9px}
     .hero-media{aspect-ratio:1.03}
     .board{inset:6.5cqw 4.6cqw;font-size:2.5cqw;border-radius:2cqw}
     aside,.project-row>span:nth-child(2),.project-row>span:nth-child(3){display:none}
